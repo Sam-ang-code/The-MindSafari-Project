@@ -1,0 +1,206 @@
+body {
+  background-color: #81d4f6;
+  font-family: "Dosis", sans-serif;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.cloud {
+  position: absolute;
+  opacity: 75%;
+}
+
+#Cloud1 {
+  width: 40%;
+  top: -5.18%;
+  left: 61.11%;
+  animation: Cloud1-Drift 40s linear infinite;
+}
+@keyframes Cloud1-Drift {
+  0% { transform: translateX(0); }
+  75% { transform: translateX(-350%); }
+  75.001% { transform: translateX(100%); }
+  100% { transform: translateX(-20%); }
+}
+
+#Cloud2 {
+  width: 40%;
+  top: 10.16%;
+  left: -6.25%;
+  z-index: 4;
+  animation: Cloud2-Drift 40s linear infinite;
+}
+@keyframes Cloud2-Drift {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-101%); }
+  25.001% { transform: translateX(300%); }
+  100% { transform: translateX(15%); }
+}
+
+#Cloud3 {
+  width: 25%;
+  top: 25.29%;
+  left: 52.08%;
+  z-index: 3;
+  animation: Cloud3-Drift 40s linear infinite;
+}
+@keyframes Cloud3-Drift {
+  0% { transform: translateX(0); }
+  60% { transform: translateX(-300%); }
+  60.001% { transform: translateX(200%); }
+  100% { transform: translateX(0); }
+}
+
+#Ellipse {
+  position: absolute;
+  width: 100vw;
+  bottom: 0;
+  opacity: 0.5;
+  background-image: url('images/Ellipse.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  z-index: 0;
+}
+
+#Ground {
+  position: absolute;
+  width: 125vw;
+  top: 60.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+#Logo {
+  position: absolute;
+  top: 22.6%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12.06%;
+  z-index: 4;
+}
+
+#TextImage {
+  position: absolute;
+  width: 28%;
+  top: 35.259%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+#mountainleft {
+  position: absolute;
+  width: 30%;
+  top: 45.67%;
+  left: 8%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+#mountainsright {
+  position: fixed;
+  width: 30%;
+  top: 45.11%;
+  right: -15%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+#treeright {
+  position: absolute;
+  top: 64.29%;
+  left: 92.9%;
+  transform: translate(-50%, -50%);
+  width: 10%;
+  z-index: 4;
+}
+
+#house {
+  position: absolute;
+  top: 57.69%;
+  left: 23.26%;
+  transform: translate(-50%, -50%);
+  width: 23.3%;
+  z-index: 4;
+}
+
+#bush {
+  position: absolute;
+  width: 27%;
+  top: 65.2%;
+  left: 8%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* Centered container */
+.button-container.single-button {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Styled real button */
+#StudentLoginButton {
+  font-family: "Dosis", sans-serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 14px 40px;
+  background-color: #00baff;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #0087b3;
+  transition: all 0.2s ease;
+}
+
+#StudentLoginButton:hover {
+  background-color: #00a0e0;
+  box-shadow: 0 4px 0 #007aa1;
+  transform: translateY(-1px);
+}
+
+#StudentLoginButton:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #007aa1;
+}
+
+/* Styled real button for Teacher */
+#TeacherLoginButton {
+  font-family: "Dosis", sans-serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 14px 40px;
+  background-color: #ff7a59;   /* orange accent (change if you want another theme) */
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #cc6247;
+  transition: all 0.2s ease;
+}
+
+#TeacherLoginButton:hover {
+  background-color: #e8694a;
+  box-shadow: 0 4px 0 #a94e38;
+  transform: translateY(-1px);
+}
+
+#TeacherLoginButton:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #a94e38;
+}

@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MindSafari | Transcribe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- PDF export helper -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet" />
+
+  <!-- SIDEBAR CSS (unchanged) -->
+  <link rel="stylesheet" href="css/teacher_sidebar.css" />
+
+  <style>
+    :root{
+      --frame-pad: 32px;
+      --page-w: 1280px;
+      --bg: #F4F6F8;
+      --sidebar-w: 240px;
+      --card: #FFFFFF;
+      --ink: #2B2F33;
+      --muted: #9AA3AA;
+      --line: #E6EBF0;
+      --primary: #1AA7FF;
+      --radius: 12px;
+    }
+    *{ box-sizing: border-box; }
+    html, body { height:100%; }
+    body{
+      margin:0;
+      font-family: "Dosis", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .frame{ margin-left: calc(var(--sidebar-w) + 56px); padding: var(--frame-pad); min-height: 100dvh; }
+    .container{ max-width: var(--page-w); margin: 0 auto; }
+
+    .head{ display:flex; align-items:center; gap:12px; margin-bottom: 12px; }
+    .title-wrap{ display:flex; align-items:center; gap:14px; flex:1; }
+    .doc-title{ display:inline-flex; align-items:center; gap:10px; position:relative; font-weight:800; font-size: 28px; }
+    .doc-title::after{
+      content:""; position:absolute; left:40px; right:0; bottom:-12px; height:2px;
+      background: repeating-linear-gradient(90deg,#cfd6dd 0 6px, transparent 6px 12px); opacity:.9;
+    }
+    .doc-title input{ font: inherit; font-weight:800; border:0; outline:0; background:transparent; width: min(60vw, 520px); }
+    .add-new{ width:28px; height:28px; border-radius:999px; border:0; cursor:pointer; background:#fff; box-shadow:0 0 0 1px var(--line) inset; display:grid; place-items:center; font-weight:700; }
+    .date{ color:var(--muted); font-weight:700; font-size:14px; }
+
+    .btn{ appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+      border-radius:999px; padding:10px 16px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:8px; }
+    .btn--primary{ background:var(--primary); color:#fff; border-color:var(--primary); }
+    .btn--sm{ padding:6px 10px; font-size:13px; }
+
+    .icon{ width:28px; height:28px; }
+
+    .doc-preview {
+      width: 100%; box-sizing: border-box; background: #fff; border: 1px solid var(--line);
+      border-radius: 10px; padding: 12px; line-height: 1.55; font-family: inherit; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .tabs{ display:flex; gap:22px; align-items:center; margin:18px 0 14px; font-weight:800; }
+    .tab{ position:relative; padding:8px 2px; color:#6A737B; cursor:pointer; }
+    .tab.active{ color:var(--ink); }
+    .tab.active::after{ content:""; position:absolute; left:0; right:0; bottom:-10px; height:3px; background:var(--primary); border-radius:3px; }
+
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; min-height:460px; box-shadow: 0 1px 0 rgba(0,0,0,0.02); }
+    .card-muted{ color:#B7BFC5; text-align:center; padding:14px 0; }
+
+    .transcript-box{ min-height:360px; max-height:500px; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:16px; line-height:1.55; }
+    .row{ display:flex; gap:10px; align-items:center; }
+
+    .rec-controls{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+    .img-btn{ border:0; padding:0; background:none; cursor:pointer; line-height:0; display:inline-grid; place-items:center; }
+    .img-btn img{ width:34px; height:34px; display:block; } /* keep exact size */
+    .timeline{ flex:1; height:6px; background:#D9DEE4; border-radius:999px; }
+
+    .report-head{ display:flex; justify-content:space-between; align-items:center; }
+    .save-state{ color:var(--muted); font-size:12px; font-weight:700; }
+    .doc{ width:100%; min-height:320px; max-height:520px; resize:vertical; line-height:1.55;
+      padding:12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-family: inherit; }
+
+    .chat{ margin-top:12px; border:1px solid var(--line); border-radius:10px; background:#fff; padding:10px; }
+    .chat__log{ max-height:220px; overflow:auto; border:1px dashed var(--line); border-radius:10px; padding:8px; }
+    .chat__row{ display:flex; gap:8px; margin-top:8px; align-items:center; }
+    .chat__input{ flex:1; padding:10px; border:1px solid var(--line); border-radius:10px; font-family:inherit; }
+    .chat__msg{ border:1px solid var(--line); border-radius:10px; background:#fff; padding:8px 10px; margin:8px 0; }
+    .chat__msg--user{ background:#f9f9f9; }
+    .chat__role{ font-weight:800; margin-bottom:4px; }
+    .chat__apply{ margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    .chat__actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .avatar{ width:28px; height:28px; border-radius:50%; background:#fff; display:grid; place-items:center; border:1px solid var(--line); }
+    .avatar img{ width:20px; height:20px; }
+
+    .list{ display:grid; gap:8px; }
+    .item{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .muted{ color:var(--muted); }
+    .pill{ background:#eef6ff; color:#0D6EA0; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:800; }
+
+    #studentsModal::backdrop { background: rgba(0,0,0,.35); }
+    .students-modal { min-width: 520px; max-width: 90vw; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .students-modal h3 { margin: 0 0 8px; font-weight: 800; }
+    .students-modal .muted { color: #666; margin: 0 0 8px; }
+    #studentsInput { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; resize: vertical; }
+    .students-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+    .students-pill { padding: 6px 10px; border-radius: 999px; background: #eef6ff; border: 1px solid #cfe4ff; font-size: 0.9rem; font-weight: 700; color: #0D6EA0; }
+    .students-actions { margin-top: 12px; display: flex; gap: 8px; }
+    .students-actions .spacer { flex: 1; }
+
+    @media (max-width: 900px){
+      .frame{ margin-left:0; padding:16px; }
+      .container{ max-width: 100%; }
+      .doc-title{ font-size:22px; }
+      .doc-title::after{ left:36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR (only sidebar behavior changed to match other pages) -->
+  <aside class="teacher-sidebar">
+    <div class="ts-brand">
+      <img class="ts-avatar" src="images/teacherinterface/teacherlogo.svg" alt="MindSafari Teacher" />
+      <p class="ts-title">Mindsafari</p>
+      <p class="ts-sub">For Teachers</p>
+    </div>
+
+    <div class="ts-switch">
+      <button class="ts-switch-btn" id="tsSwitchBtn">
+        <span id="tsClassLabel">Class</span>
+        <span class="ts-caret"></span>
+      </button>
+      <div class="ts-menu" id="tsMenu">
+        <a href="#" id="tsOnlyClass">-</a>
+      </div>
+    </div>
+
+    <nav class="ts-nav" id="tsNav">
+      <a class="ts-item" href="teacherEntryPage.html"><img src="images/teacherinterface/Dashboard.svg" alt="Dashboard"/> <span>Dashboard</span></a>
+      <a class="ts-item" href="teacherstudent.html"><img src="images/teacherinterface/Students.svg" alt="Students"/> <span>Students</span></a>
+      <a class="ts-item" href="transcriber.html"><img src="images/teacherinterface/Transcriber.svg" alt="Transcriber"/> <span>Transcriber</span></a>
+      <a class="ts-item" href="index.html"><img src="images/teacherinterface/Logout.svg" alt="Log out"/> <span>Log out</span></a>
+      <a class="ts-item" href="#" id="btnManageStudents"><span>Students (manage)</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="frame">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="head">
+        <div class="title-wrap">
+          <div class="doc-title">
+            <img class="icon" src="images/icon-pencil.svg" alt="" />
+            <input id="titleInput" type="text" placeholder="New transcript" />
+            <button id="btnNew" class="add-new" title="New transcript">+</button>
+          </div>
+          <span class="date" id="dateToday"></span>
+        </div>
+        <button id="btnExport" class="btn btn--primary">Export</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab active" data-tab="tab-transcript">Transcript</div>
+        <div class="tab" data-tab="tab-report">Report</div>
+        <div class="tab" data-tab="tab-recordings">Recordings</div>
+      </div>
+
+      <!-- TRANSCRIPT TAB -->
+      <section id="tab-transcript" class="card">
+        <div id="transcriptBox" class="transcript-box card-muted">Start a new transcription by recording!</div>
+
+        <div class="rec-controls">
+          <!-- Mic: START and STOP (finalize) -->
+          <button id="btnRecord" class="img-btn" title="Record / Stop">
+            <img id="iconRecord" src="images/icon-mic.svg" alt="Record/Stop"/>
+          </button>
+          <!-- Toggle: default grey play; becomes red square while recording (pause); red play when paused (resume) -->
+          <button id="btnToggle" class="img-btn" title="Pause/Resume" disabled>
+            <img id="iconToggle" src="images/icon-before-playing.svg" alt="Toggle"/>
+          </button>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <audio id="audioPreview" style="margin-top:10px;" controls></audio>
+        <div class="row" style="margin-top:8px">
+          <button id="btnUpload" class="btn btn--primary" disabled>Upload & Generate Notes</button>
+          <span id="status" class="pill">Idle</span>
+        </div>
+      </section>
+
+      <!-- REPORT TAB -->
+      <section id="tab-report" class="card" style="display:none">
+        <div class="report-head">
+          <div class="row" style="gap:12px">
+            <strong>Wellbeing Report</strong>
+            <span id="saveState" class="save-state">Draft: not saved</span>
+          </div>
+          <div class="chat__actions">
+            <button id="btnSaveDraft" class="btn btn--sm">Save draft</button>
+            <button id="btnClearDraft" class="btn btn--sm">Clear draft</button>
+            <button id="btnRevertAI" class="btn btn--sm">Revert to AI</button>
+            <button id="btnCopy" class="btn btn--sm">Copy all</button>
+            <button id="btnDownloadTxt" class="btn btn--sm">Download .txt</button>
+            <button id="btnDownloadPdf" class="btn btn--sm">Download .pdf</button>
+          </div>
+        </div>
+
+        <textarea id="docText" class="doc" placeholder="Your report will appear here..."></textarea>
+
+        <!-- Chat is hidden until a saved recording is opened -->
+        <div id="chatContainer" class="chat">
+          <div id="chatLog" class="chat__log" aria-live="polite"></div>
+          <div class="chat__row">
+            <span class="avatar"><img src="images/teacherinterface/teacherlogo.svg" alt=""></span>
+            <input id="chatPrompt" class="chat__input" type="text" placeholder="Ask Momo to revise or edit the report…" />
+            <button id="chatSend" class="btn btn--primary">Send</button>
+          </div>
+        </div>
+
+        <pre id="jsonOut" style="display:none"></pre>
+        <pre id="transcript" style="display:none"></pre>
+      </section>
+
+      <!-- RECORDINGS TAB -->
+      <section id="tab-recordings" class="card" style="display:none">
+        <div class="list" id="recordingsList">
+          <div class="muted">No recordings saved yet.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Manage Students Modal (unchanged) -->
+  <dialog id="studentsModal">
+    <form method="dialog" class="students-modal">
+      <h3>Class Students</h3>
+      <p class="muted">Enter one name per line or comma-separated. Keep correct spellings — the model will use these.</p>
+
+      <textarea id="studentsInput" rows="8" placeholder="e.g.
+Alice Smith
+Bob Chan
+Paul Nguyen"></textarea>
+
+      <div class="students-pill-row" id="studentsPills"></div>
+
+      <div class="students-actions">
+        <button type="button" class="btn btn--sm" id="btnClearStudents">Clear</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn--sm btn--primary" id="btnSaveStudents">Save</button>
+        <button type="button" class="btn btn--sm" id="btnCloseStudents">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+  /* ===== Sidebar menu toggle (unchanged) ===== */
+  const btn = document.getElementById("tsSwitchBtn");
+  const menu = document.getElementById("tsMenu");
+  btn.addEventListener("click", () => {
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  });
+  document.addEventListener("click", (e) => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) menu.style.display = "none";
+  });
+
+  /* ===== Sidebar parity with other pages (ONLY sidebar behavior changed) ===== */
+  // 1) Class label from localStorage
+  (function(){
+    const rawName = (localStorage.getItem("teacherName") || "Teacher").trim();
+    const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "Teacher";
+    const classText = `${formattedName}'s class`;
+    const label = document.getElementById("tsClassLabel");
+    const only  = document.getElementById("tsOnlyClass");
+    if (label) label.textContent = classText;
+    if (only)  only.textContent  = classText;
+  })();
+
+  // 2) Auto-active highlight for current page
+  (function () {
+    const path = location.pathname.split("/").pop() || "transcriber.html";
+    document.querySelectorAll(".ts-item").forEach(a => {
+      const href = (a.getAttribute("href") || "").split("/").pop();
+      a.classList.toggle("active", href && href === path);
+      if ((a.getAttribute("href") || "#") === "#") a.addEventListener("click", e => e.preventDefault());
+    });
+  })();
+
+  // 3) Logout clears local session/name/role (like other pages)
+  document.querySelector('.ts-nav a[href="index.html"]')?.addEventListener("click", ()=>{
+    localStorage.removeItem("teacherSessionID");
+    localStorage.removeItem("teacherName");
+    localStorage.removeItem("role");
+  });
+
+  /* ===== Helpers ===== */
+  const $ = (id)=>document.getElementById(id);
+  const todayStr = new Date().toLocaleDateString(undefined, { day:'2-digit', month:'long', year:'numeric' });
+  $("dateToday").textContent = todayStr;
+
+  // Tabs (unchanged)
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+      t.classList.add("active");
+      document.querySelectorAll("section.card").forEach(s=>s.style.display="none");
+      $(t.dataset.tab).style.display = "";
+    });
+  });
+
+  // Students management (unchanged)
+  const STUDENTS_KEY = "studentsCSV";
+  const dlgStudents = $("studentsModal");
+  const btnManageStudents = $("btnManageStudents");
+  const studentsInput = $("studentsInput");
+  const pillsWrap = $("studentsPills");
+
+  function parseStudents(raw) { if (!raw) return []; return raw.split(/[\n,]/g).map(s => s.trim()).filter(Boolean); }
+  function dedupePreserveOrder(arr) { const seen = new Set(), out = []; for (const s of arr) { const k = s.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(s); } } return out; }
+  function getStudents() { const csv = localStorage.getItem(STUDENTS_KEY) || ""; return parseStudents(csv); }
+  function getStudentsCSV() { return getStudents().join(", "); }
+  function setStudentsFromRaw(raw) { const list = dedupePreserveOrder(parseStudents(raw)); localStorage.setItem(STUDENTS_KEY, list.join(", ")); renderStudentsPills(); }
+  function openStudentsModal() { studentsInput.value = (localStorage.getItem(STUDENTS_KEY) || "").split(",").join("\n"); renderStudentsPills(); dlgStudents.showModal(); }
+  function closeStudentsModal() { dlgStudents.close(); }
+  function renderStudentsPills() {
+    pillsWrap.innerHTML = "";
+    const names = getStudents();
+    names.forEach(n => { const span = document.createElement("span"); span.className = "students-pill"; span.textContent = n; pillsWrap.appendChild(span); });
+  }
+
+  btnManageStudents.addEventListener("click", (e)=>{ e.preventDefault(); openStudentsModal(); });
+  $("btnSaveStudents").addEventListener("click", ()=>{ setStudentsFromRaw(studentsInput.value); closeStudentsModal(); });
+  $("btnClearStudents").addEventListener("click", ()=>{ studentsInput.value=""; localStorage.removeItem(STUDENTS_KEY); renderStudentsPills(); });
+  $("btnCloseStudents").addEventListener("click", closeStudentsModal);
+  document.addEventListener("DOMContentLoaded", renderStudentsPills);
+
+  /* ===== Recorder state machine (MIC starts AND stops) ===== */
+  let mediaRecorder, chunks = [], recordedBlob = null;
+  let isRecording = false, isPaused = false, t0 = 0, tick;
+
+  const iconRecord = $("iconRecord");
+  const iconToggle = $("iconToggle");
+
+  function setStatus(txt){ $("status").textContent = txt; }
+  function setTimelineIdle(){ $("timeline").style.background = "#D9DEE4"; }
+
+  // Idle UI: mic green, toggle grey/disabled
+  function setUIIdle(){
+    iconRecord.src = "images/icon-mic.svg";
+    $("btnRecord").disabled = false;
+
+    iconToggle.src = "images/icon-before-playing.svg";
+    $("btnToggle").disabled = true;
+
+    isRecording = false; isPaused = false;
+    setStatus("Idle");
+    setTimelineIdle();
+  }
+
+  // Recording UI: mic = RED SQUARE (press to STOP), toggle = red square (pause)
+  function setUIRecording(){
+    iconRecord.src = "images/icon-mic-playing.svg";      // mic acts as stop
+    $("btnRecord").disabled = false;                      // can press to finalize
+
+    iconToggle.src = "images/icon-stop.svg";              // pause control
+    $("btnToggle").disabled = false;
+
+    setStatus("Transcribing…");
+  }
+
+  // Paused UI: mic still = RED SQUARE (press to STOP), toggle = red play (resume)
+  function setUIPaused(){
+    iconRecord.src = "images/icon-mic-playing.svg";      // still can stop
+    $("btnRecord").disabled = false;
+
+    iconToggle.src = "images/icon-playing.svg";          // resume control
+    $("btnToggle").disabled = false;
+
+    setStatus("Paused");
+  }
+
+  setUIIdle();
+
+  // MIC BUTTON: start OR stop (finalize)
+// MIC BUTTON: start OR stop (finalize)
+$("btnRecord").onclick = async () => {
+  if (!isRecording) {
+    try {
+      // 1️⃣ Capture mic
+      const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      // 2️⃣ Capture system audio (screen/tab)
+      const displayStream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: true
+      });
+
+      // 3️⃣ Mix both audio sources
+      const ctx = new AudioContext();
+      const destination = ctx.createMediaStreamDestination();
+
+      const micSource = ctx.createMediaStreamSource(micStream);
+      const sysSource = ctx.createMediaStreamSource(displayStream);
+
+      micSource.connect(destination);
+      sysSource.connect(destination);
+
+      // 4️⃣ Create unified stream for recorder
+      const mixedStream = new MediaStream([
+        ...destination.stream.getAudioTracks()
+      ]);
+
+      mediaRecorder = new MediaRecorder(mixedStream, { mimeType: "audio/webm" });
+      chunks = [];
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        recordedBlob = new Blob(chunks, { type: "audio/webm" });
+        $("audioPreview").src = URL.createObjectURL(recordedBlob);
+        $("btnUpload").disabled = !recordedBlob;
+        setUIIdle();
+        $("transcriptBox").textContent = "Recording stopped — ready to upload.";
+      };
+
+      mediaRecorder.onpause = () => setUIPaused();
+      mediaRecorder.onresume = () => {
+        setUIRecording();
+        $("transcriptBox").textContent = "Transcribing…";
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+      isPaused = false;
+      t0 = Date.now();
+      $("transcriptBox").textContent = "Transcribing…";
+      setUIRecording();
+
+      tick = setInterval(() => {
+        const el = $("timeline");
+        const t = Math.min(100, Math.floor((Date.now() - t0) / 100));
+        el.style.background = `linear-gradient(to right, #9fd3ff ${t}%, #dcdfe4 ${t}%)`;
+      }, 120);
+    } catch (err) {
+      console.error(err);
+      alert("Permission required for mic and screen audio.");
+    }
+  } else {
+    finalizeRecording();
+  }
+};
+
+// TOGGLE BUTTON: pause/resume only
+$("btnToggle").onclick = () => {
+  if (!mediaRecorder) return;
+  if (isRecording && !isPaused) {
+    mediaRecorder.pause();
+    isPaused = true;
+    return;
+  }
+  if (isRecording && isPaused) {
+    mediaRecorder.resume();
+    isPaused = false;
+    return;
+  }
+};
+
+// Finalize recording helper (stop + clear tick)
+function finalizeRecording() {
+  try {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      mediaRecorder.stop();
+    }
+  } catch {}
+  clearInterval(tick);
+  setTimelineIdle();
+}
+
+
+  /* ===== Chunked uploader (resumable & flaky-internet tolerant) ===== */
+  async function chunkedUpload({ blob, meta }) {
+    const init = await fetch("/api/upload/init", { method: "POST" });
+    if (!init.ok) throw new Error("Failed to init upload");
+    const { uploadId, chunkSize = 5 * 1024 * 1024 } = await init.json();
+
+    const total = Math.ceil(blob.size / chunkSize);
+    const filename = meta.filename || "audio.webm";
+
+    const tryPostChunk = async (i, retries = 3) => {
+      const start = i * chunkSize;
+      const end = Math.min(blob.size, start + chunkSize);
+      const piece = blob.slice(start, end);
+
+      const form = new FormData();
+      form.append("uploadId", uploadId);
+      form.append("index", String(i));
+      form.append("total", String(total));
+      form.append("filename", filename);
+      form.append("chunk", new File([piece], `chunk-${i}`, { type: piece.type || "application/octet-stream" }));
+
+      for (let attempt = 0; attempt < retries; attempt++) {
+        try {
+          const resp = await fetch("/api/upload/chunk", { method: "POST", body: form });
+          if (resp.ok) return true;
+        } catch (_) {}
+        await new Promise(r => setTimeout(r, 500 * (attempt + 1))); // backoff
+      }
+      throw new Error(`Failed to upload chunk ${i}`);
+    };
+
+    for (let i = 0; i < total; i++) {
+      await tryPostChunk(i);
+    }
+
+    const complete = await fetch("/api/upload/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        uploadId,
+        filename,
+        studentList: meta.studentList || "Student",
+        classContext: meta.classContext || "New transcript",
+        date: meta.date || new Date().toISOString().slice(0, 10),
+        focusTerms: meta.focusTerms || ""
+      })
+    });
+    if (!complete.ok) {
+      const t = await complete.text();
+      throw new Error(`Complete failed: ${t}`);
+    }
+    return complete.json();
+  }
+
+  /* ===== Upload & AI generation =====
+     - Tries chunked upload (resumable). If it fails early, falls back
+       to legacy single POST (/api/checkin) for compatibility.
+     - No UI changes. */
+  let AI_BASE = "";
+
+  $("btnUpload").onclick = async ()=>{
+    // Ensure finalized
+    if (isRecording) finalizeRecording();
+
+    try{
+      let blob = recordedBlob;
+      if (!blob && $("audioPreview").src) {
+        blob = await fetch($("audioPreview").src).then(r=>r.blob());
+      }
+      if (!blob || !blob.size) { alert("Please record audio first."); return; }
+
+      $("btnUpload").disabled = true;
+      setStatus("Processing…");
+
+      const meta = {
+        filename: "audio.webm",
+        studentList: (localStorage.getItem("studentsCSV")||"").trim() || "Student",
+        classContext: $("titleInput").value.trim() || "New transcript",
+        date: new Date().toISOString().slice(0,10)
+      };
+
+      let data;
+      try {
+        // Preferred: chunked & resilient
+        data = await chunkedUpload({ blob, meta });
+      } catch (err) {
+        // Fallback: legacy single POST
+        const form = new FormData();
+        form.append("studentList", meta.studentList);
+        form.append("classContext", meta.classContext);
+        form.append("date", meta.date);
+        form.append("audio", new File([blob], meta.filename, { type: blob.type || "audio/webm" }), meta.filename);
+
+        const resp = await fetch("/api/checkin", { method:"POST", body:form });
+        const ct = resp.headers.get("content-type") || "";
+        const raw = await resp.text();
+        data = ct.includes("application/json") ? JSON.parse(raw) : { error: `Unexpected content-type: ${ct}`, raw };
+        if(!resp.ok) throw new Error(data?.error || "Upload failed");
+      }
+
+      $("transcriptBox").textContent = data.transcript || "(empty)";
+      const text = data.docText || buildFallbackDoc(data);
+      AI_BASE = text;
+
+      if(!loadDraftIntoDoc()){ $("docText").value = AI_BASE; setSaveState("Draft: not saved"); }
+
+      $("jsonOut").textContent = data.studentsJson ? JSON.stringify(data.studentsJson, null, 2) : "";
+      $("transcript").textContent = data.transcript || "";
+      setStatus("Done");
+
+      // Save the recording entry — chat hidden until user opens saved recording
+      const recId = saveRecordingEntry({
+        title: $("titleInput").value.trim() || "Untitled",
+        date: new Date().toLocaleString(),
+        transcript: data.transcript || "",
+        report: $("docText").value || ""
+      });
+
+      $("chatLog").innerHTML = "";
+      $("chatContainer").style.display = "";
+      currentRecordingId = null;
+
+      refreshRecordingsList();
+
+    }catch(e){
+      console.error(e);
+      alert("Processing failed: " + (e?.message || e));
+      setStatus("Error");
+    }finally{
+      $("btnUpload").disabled = false;
+    }
+  };
+
+  function buildFallbackDoc(data){
+    let lines = [];
+    const date = new Date().toLocaleDateString();
+    const ctx  = $("titleInput").value || "(no title)";
+    lines.push(`Daily Wellbeing Report`);
+    lines.push(`Date: ${date}`);
+    lines.push(`Class: ${ctx}`);
+    lines.push(``);
+    if (data.classReport) { lines.push(`Class Summary:`); lines.push(data.classReport.trim()); lines.push(``); }
+    if (Array.isArray(data.studentsJson)) {
+      data.studentsJson.forEach(s => {
+        lines.push(`Student: ${s?.meta?.studentName || "Unnamed"}`);
+        lines.push(`- Mood: ${s?.summary?.mood ?? "unclear"}`);
+        lines.push(`- Energy: ${s?.summary?.energy ?? "unclear"}`);
+        lines.push(`- Focus: ${s?.summary?.focus ?? "unclear"}`);
+        const notes = s?.details?.notes || s?.details?.peer_interactions?.notes || "—";
+        if (notes && notes !== "—") lines.push(`- Notes: ${notes}`);
+        const recs = (s?.recommendations||[]).filter(Boolean).join("; ");
+        if (recs) lines.push(`- Recommendations: ${recs}`);
+        const safety = s?.safety?.flag ? `YES${s?.safety?.reason ? ` (${s?.safety?.reason})` : ""}` : "no";
+        lines.push(`- Safety: ${safety}`);
+        lines.push(``);
+      });
+    }
+    return lines.join("\n");
+  }
+
+  /* ===== Draft autosave / revert (unchanged) ===== */
+  const saveKey = () => {
+    const ctx = $("titleInput").value || "noctx";
+    const date = new Date().toISOString().slice(0,10);
+    return `docText:${date}:${ctx}`;
+  };
+  function setSaveState(txt){ $("saveState").textContent = txt; }
+  function loadDraftIntoDoc(){
+    const draft = localStorage.getItem(saveKey());
+    if (draft && draft.length) { $("docText").value = draft; setSaveState("Draft: loaded"); return true; }
+    return false;
+  }
+  $("docText").addEventListener("input", debounce(()=>{ localStorage.setItem(saveKey(), $("docText").value || ""); setSaveState("Draft: saved"); }, 300));
+  $("btnSaveDraft").onclick = ()=>{ localStorage.setItem(saveKey(), $("docText").value || ""); setSaveState("Draft: saved"); };
+  $("btnClearDraft").onclick = ()=>{ localStorage.removeItem(saveKey()); setSaveState("Draft: cleared"); };
+  $("btnRevertAI").onclick = ()=>{ if(!AI_BASE) return alert("No AI version yet."); $("docText").value = AI_BASE; localStorage.setItem(saveKey(), $("docText").value||""); setSaveState("Draft: reverted to AI"); };
+
+  // Copy/Download/PDF (unchanged)
+  $("btnCopy").onclick = async ()=>{ try{ await navigator.clipboard.writeText($("docText").value || ""); alert("Copied!"); }
+    catch{ $("docText").select(); document.execCommand("copy"); alert("Copied!"); } };
+  $("btnDownloadTxt").onclick = ()=>{ const blob = new Blob([$("docText").value || ""], { type:"text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href = url; a.download = "Daily_Wellbeing_Report.txt"; a.click(); URL.revokeObjectURL(url); };
+  $("btnDownloadPdf").onclick = ()=>{ const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit:"pt", format:"a4" });
+    const text = $("docText").value || ""; const margin=40, maxWidth=515;
+    const lines = doc.splitTextToSize(text, maxWidth); doc.setFont("Times","Normal"); doc.setFontSize(12);
+    let y = margin; for(const line of lines){ if (y>800){ doc.addPage(); y=margin; } doc.text(line, margin, y); y+=16; }
+    doc.save("Daily_Wellbeing_Report.pdf"); };
+  $("btnExport").onclick = ()=>{ $("btnDownloadPdf").click(); };
+
+  /* ===== Recordings + Chat (unchanged except visibility on open/new) ===== */
+  const REC_KEY = "recordings:list";
+  let currentRecordingId = null;
+  const loadRecordings = () => JSON.parse(localStorage.getItem(REC_KEY) || "[]");
+  const saveRecordings = (arr) => localStorage.setItem(REC_KEY, JSON.stringify(arr));
+
+  function saveRecordingEntry(entry){
+    const arr = loadRecordings();
+    const id = Date.now();
+    arr.unshift({ id, chatLog: [], ...entry });
+    saveRecordings(arr);
+    return id;
+  }
+
+  function refreshRecordingsList(){
+    const list = $("recordingsList"); list.innerHTML = "";
+    const rows = loadRecordings();
+    if(!rows.length){ list.innerHTML = `<div class="muted">No recordings saved yet.</div>`; return; }
+    for(const r of rows){
+      const div = document.createElement("div"); div.className="item";
+      div.innerHTML = `
+        <div>
+          <div><strong>${escapeHtml(r.title)}</strong></div>
+          <div class="muted">${r.date}</div>
+        </div>
+        <div class="row">
+          <button class="btn btn--sm" data-act="load">Open</button>
+          <button class="btn btn--sm" data-act="delete">Delete</button>
+        </div>`;
+      div.querySelector('[data-act="load"]').onclick = ()=> openRecording(r.id);
+      div.querySelector('[data-act="delete"]').onclick = ()=>{
+        const next = loadRecordings().filter(x=>x.id!==r.id); saveRecordings(next);
+        if (currentRecordingId === r.id) {
+          currentRecordingId = null;
+          $("chatLog").innerHTML = "";
+          $("chatContainer").style.display = "none";
+        }
+        refreshRecordingsList();
+      };
+      list.appendChild(div);
+    }
+  }
+
+  function openRecording(id){
+    const rows = loadRecordings();
+    const r = rows.find(x=>x.id===id);
+    if (!r) return;
+    currentRecordingId = id;
+
+    document.querySelector('[data-tab="tab-report"]').click();
+    $("titleInput").value = r.title;
+    $("transcriptBox").textContent = r.transcript || "(no transcript)";
+    $("docText").value = r.report || "";
+    setSaveState("Draft: loaded");
+
+    $("chatContainer").style.display = "";
+    $("chatLog").innerHTML = "";
+    if (Array.isArray(r.chatLog)) {
+      for (const m of r.chatLog) addChatMessage(m.role === "user" ? "You" : "AI", m.text, m.role === "user" ? "user" : "ai", m.role !== "user");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function persistChatMessage(role, text){
+    if (!currentRecordingId) return;
+    const rows = loadRecordings();
+    const idx = rows.findIndex(r => r.id === currentRecordingId);
+    if (idx === -1) return;
+    if (!Array.isArray(rows[idx].chatLog)) rows[idx].chatLog = [];
+    rows[idx].chatLog.push({ role, text, ts: Date.now() });
+    saveRecordings(rows);
+  }
+
+  $("chatSend").onclick = async ()=>{
+    if ($("chatContainer").style.display === "none") {
+      return alert("Open a saved recording to use chat.");
+    }
+    const prompt = $("chatPrompt").value.trim();
+    if(!prompt) return alert("Enter something to ask the AI.");
+    const currentText = $("docText").value.trim();
+    if(!currentText) return alert("No report to edit yet.");
+
+    addChatMessage("You", prompt, "user");
+    persistChatMessage("user", prompt);
+
+    try{
+      const resp = await fetch("/api/chat", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ prompt, currentText })
+      });
+      const data = await resp.json();
+      if(!resp.ok) throw new Error(data?.error || "Chat failed.");
+      const reply = (data.reply || "No response.").trim();
+      addChatMessage("AI", reply, "ai", true);
+      persistChatMessage("ai", reply);
+    }catch(err){
+      console.error("Chat failed:", err);
+      addChatMessage("Error", err.message, "error");
+    }finally{
+      $("chatPrompt").value = "";
+    }
+  };
+
+  function addChatMessage(roleLabel, text, type="user", canApply=false){
+    const log = $("chatLog");
+    const wrap = document.createElement("div");
+    wrap.className = "chat__msg" + (type === "user" ? " chat__msg--user" : "");
+    log.appendChild(wrap);
+
+    const role = document.createElement("div");
+    role.className = "chat__role";
+    role.textContent = (type === "error") ? "❌ Error" : (type === "user" ? `👩‍🏫 ${roleLabel}` : `🤖 ${roleLabel}`);
+    wrap.appendChild(role);
+
+    let body;
+    if (type === "ai") {
+      body = document.createElement("div");
+      body.className = "doc-preview";
+      body.textContent = text;
+    } else {
+      body = document.createElement("div");
+      body.textContent = text;
+    }
+    wrap.appendChild(body);
+
+    if (canApply && type === "ai") {
+      const row = document.createElement("div");
+      row.className = "chat__apply";
+
+      const applyBtn = document.createElement("button");
+      applyBtn.className = "btn btn--sm btn--primary";
+      applyBtn.textContent = "Apply to notes";
+      applyBtn.onclick = () => {
+        $("docText").value = body.textContent;
+        localStorage.setItem(saveKey(), $("docText").value || "");
+        setSaveState("Draft: edited by AI");
+      };
+
+      const appendBtn = document.createElement("button");
+      appendBtn.className = "btn btn--sm";
+      appendBtn.textContent = "Append to notes";
+      appendBtn.onclick = () => {
+        const cur = $("docText").value || "";
+        const next = (cur ? (cur.trimEnd() + "\n\n") : "") + body.textContent;
+        $("docText").value = next;
+        localStorage.setItem(saveKey(), $("docText").value || "");
+        setSaveState("Draft: edited by AI");
+      };
+
+      row.appendChild(applyBtn);
+      row.appendChild(appendBtn);
+      wrap.appendChild(row);
+    }
+
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function debounce(fn, ms){ let h; return (...a)=>{ clearTimeout(h); h=setTimeout(()=>fn(...a), ms); }; }
+  function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;" }[m])); }
+
+  // Init
+  refreshRecordingsList();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!-- teacherEntryPage.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mind Safari | Teacher Hub</title>
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/Studententrypagecss.css" />
+  <link rel="stylesheet" href="css/teacher_sidebar.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --sidebar-w: 210px; /* match your sidebar width */
+    }
+    body{ font-family:'Dosis', sans-serif; background:#f5f7fb; }
+
+    /* Layout beside the sidebar */
+    .page-with-sidebar{
+      margin-left: calc(var(--sidebar-w) + 56px); /* extra room from sidebar */
+      /* add top padding so content clears the fixed title */
+      padding: 80px 8px 24px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+
+    /* Cards */
+    .card { padding:16px; border-radius:16px; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.07); }
+
+    /* Headings / text */
+    .header-title {
+      font-size: 28px; font-weight: 700; color: #111;
+      /* fixed like Students page */
+      position: fixed; top: 30px; left: 300px; margin: 0; z-index: 1000;
+    }
+    .subtle { color: #6b7280; margin: 0 0 20px; }
+
+    /* Export button row */
+    .topbar {
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .export-btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:12px; border:none; cursor:pointer;
+      background:#55b7ff;          /* blue to match sidebar switch */
+      color:#fff; box-shadow:0 8px 20px rgba(0,0,0,.07);
+    }
+    .export-btn:hover{ filter: brightness(0.95); }
+    .export-btn:active{ transform: translateY(1px); }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi.card { display: grid; gap: 8px; }
+    .kpi .label { color:#6b7280; font-size: 14px; }
+    .kpi .value { font-size: 28px; font-weight: 700; }
+    .kpi .delta-pos{ color:#16a34a; }
+    .kpi .delta-neg{ color:#dc2626; }
+
+    /* Mood + notes */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px){ .stats-grid { grid-template-columns: 1fr; } }
+
+    .pie-card { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: center; }
+    @media (max-width: 600px){ .pie-card { grid-template-columns: 1fr; } }
+
+    .pie {
+      /* variables for the new moods */
+      --neutral:  0deg;
+      --happiness:0deg;
+      --sadness:  0deg;
+      --angry:    0deg;
+      --fear:     0deg;
+      --disgust:  0deg;
+      width: 220px; height: 220px; border-radius: 50%;
+      background:
+        conic-gradient(
+          #9ca3af 0deg var(--neutral), /* Neutral - grey */
+          #FFD714 var(--neutral) calc(var(--neutral) + var(--happiness)), /* Happiness - yellow */
+          #1888FE calc(var(--neutral) + var(--happiness)) calc(var(--neutral) + var(--happiness) + var(--sadness)), /* Sadness - dark blue */
+          #DC3020 calc(var(--neutral) + var(--happiness) + var(--sadness)) calc(var(--neutral) + var(--happiness) + var(--sadness) + var(--angry)), /* Angry - red */
+          #A94EFF calc(var(--neutral) + var(--happiness) + var(--sadness) + var(--angry)) calc(var(--neutral) + var(--happiness) + var(--sadness) + var(--angry) + var(--fear)), /* Fear - purple */
+          #00AA86 calc(var(--neutral) + var(--happiness) + var(--sadness) + var(--angry) + var(--fear)) calc(var(--neutral) + var(--happiness) + var(--sadness) + var(--angry) + var(--fear) + var(--disgust)) /* Disgust - dark green */
+        );
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+      position: relative;
+    }
+    /* remove donut hole → make a filled pie */
+    .pie:after { display:none; }
+
+    .legend { display:grid; gap:8px; }
+    .legend-row { display:flex; align-items:center; gap:10px; }
+    .dot { width:12px; height:12px; border-radius:3px; }
+    .legend-row .name { flex:1; color:#374151; }
+    .legend-row .pct { color:#6b7280; font-size: 14px; }
+
+    .note-card .hint { color:#6b7280; font-size: 14px; }
+
+    /* Quick actions */
+    .actions {
+      margin-top: 16px;
+    }
+    .actions h3 { margin: 0 0 10px; }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .cta { display:inline-block; margin-top:10px; padding:10px 14px; border-radius:12px; background:#55b7ff; color:#fff; text-decoration:none; cursor:pointer; }
+
+    /* ======= Modal styles (for Announcements & Tasks) ======= */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 1000;
+    }
+    .modal {
+      width: min(680px, 92vw);
+      max-height: 86vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.25);
+      padding: 16px;
+      position: relative;
+    }
+    .modal header {
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .modal h3 { margin:0; font-size:20px; }
+    .modal .close-x {
+      cursor:pointer; font-size:18px; line-height:1; border:none; background:transparent; color:#111;
+    }
+
+    .form-row { display:grid; gap:6px; margin-bottom:10px; }
+    .form-row label { font-size:14px; color:#374151; }
+    .input, textarea, input[type="text"] {
+      width: 100%; padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb; font-family: inherit;
+    }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 14px; border-radius:12px; border:none; cursor:pointer; background:#111827; color:#fff;
+    }
+    .btn.secondary { background:#55b7ff; }
+    .btn.danger { background:#dc2626; }
+
+    /* Tasks list */
+    .task-list { list-style:none; padding:0; margin:10px 0 0; }
+    .task-item {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px; border:1px solid #e5e7eb; border-radius:10px; margin-bottom:8px;
+    }
+    .task-name { font-weight:600; }
+    .task-meta { color:#6b7280; font-size:14px; }
+    .task-remove {
+      border:none; background:transparent; color:#dc2626; font-weight:700; cursor:pointer; font-size:16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="teacher-sidebar">
+    <div class="ts-brand">
+      <img class="ts-avatar" src="images/teacherinterface/teacherlogo.svg" alt="MindSafari Teacher" />
+      <p class="ts-title">Mindsafari</p>
+      <p class="ts-sub">For Teachers</p>
+    </div>
+
+    <div class="ts-switch">
+      <button class="ts-switch-btn" id="tsSwitchBtn">
+        <span id="tsClassLabel">Class</span>
+        <span class="ts-caret"></span>
+      </button>
+      <div class="ts-menu" id="tsMenu">
+        <a href="#" id="tsOnlyClass">—</a>
+      </div>
+    </div>
+
+    <nav class="ts-nav" id="tsNav">
+      <a class="ts-item" href="teacherEntryPage.html" data-page="dashboard">
+        <img src="images/teacherinterface/Dashboard.svg" alt="Dashboard"/> <span>Dashboard</span>
+      </a>
+      <a class="ts-item" href="teacherstudent.html" data-page="students">
+        <img src="images/teacherinterface/Students.svg" alt="Students"/> <span>Students</span>
+      </a>
+      <a class="ts-item" href="transcriber.html" data-page="transcriber">
+        <img src="images/teacherinterface/Transcriber.svg" alt="Transcriber"/> <span>Transcriber</span>
+      </a>
+      <a class="ts-item" href="index.html" id="tsLogout">
+        <img src="images/teacherinterface/Logout.svg" alt="Log out"/> <span>Log out</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="page-with-sidebar">
+    <div class="wrap">
+      <div class="topbar">
+        <button id="exportBtn" class="export-btn" title="Download wellbeing report as PDF">Export PDF</button>
+      </div>
+
+      <h1 class="header-title">Class statistics</h1>
+      <p class="subtle">This Page shows Analytics of student's wellbeing behavior.</p>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <div class="label">High-risk students</div>
+          <div class="value" id="kpiHigh">—</div>
+          <div class="subtle" id="kpiHighDelta"> </div>
+        </div>
+        <div class="card kpi">
+          <div class="label">Medium-risk students</div>
+          <div class="value" id="kpiMed">—</div>
+          <div class="subtle" id="kpiMedDelta"> </div>
+        </div>
+        <div class="card kpi">
+          <div class="label">Check-in completion rate</div>
+          <div class="value" id="kpiCheckins">—</div>
+          <div class="subtle" id="kpiCheckinsDelta"> </div>
+        </div>
+      </div>
+
+      <!-- Mood pie + notes -->
+      <div class="stats-grid">
+        <div class="card pie-card">
+          <div>
+            <h3 style="margin:0 0 10px;">Overall class mood</h3>
+            <div class="pie" id="moodPie" aria-label="Overall class mood pie chart"></div>
+          </div>
+          <div class="legend">
+            <div class="legend-row"><span class="dot" style="background:#9ca3af"></span><span class="name">Neutral</span><span class="pct" id="pctNeutral">—</span></div>
+            <div class="legend-row"><span class="dot" style="background:#FFD714"></span><span class="name">Happiness</span><span class="pct" id="pctHappiness">—</span></div>
+            <div class="legend-row"><span class="dot" style="background:#1888FE"></span><span class="name">Sadness</span><span class="pct" id="pctSadness">—</span></div>
+            <div class="legend-row"><span class="dot" style="background:#DC3020"></span><span class="name">Angry</span><span class="pct" id="pctAngry">—</span></div>
+            <div class="legend-row"><span class="dot" style="background:#A94EFF"></span><span class="name">Fear</span><span class="pct" id="pctFear">—</span></div>
+            <div class="legend-row"><span class="dot" style="background:#00AA86"></span><span class="name">Disgust</span><span class="pct" id="pctDisgust">—</span></div>
+          </div>
+        </div>
+
+        <div class="card note-card">
+          <h3 style="margin:0 0 8px;">What this shows</h3>
+          <ul class="hint" style="padding-left:18px; margin:8px 0 0;">
+            <li>The pie shows each student’s latest mood from today/this week.</li>
+            <li>Larger Neutral/Happiness slices imply an overall steady or positive mood.</li>
+            <li>Growth in Angry/Fear/Disgust/Sadness suggests students to check in with.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick actions (modals) -->
+      <section class="actions">
+        <h3>Quick actions</h3>
+        <div class="action-grid">
+          <div class="card">
+            <h4 style="margin:0 0 6px;">Announcements</h4>
+            <p class="subtle" style="margin:0;">Create a new announcement shown on students’ homescreens.</p>
+            <button class="cta" id="openAnnouncements">Open Announcements</button>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;">Add / Delete Tasks</h4>
+            <p class="subtle" style="margin:0;">Add a new task with points, or delete an existing task.</p>
+            <button class="cta" id="openTasks">Open Tasks</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Modals ===== -->
+  <!-- Announcements Modal -->
+  <div class="modal-backdrop" id="annModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="annModalTitle">
+      <header>
+        <h3 id="annModalTitle">Create Announcement</h3>
+        <button class="close-x" data-close-ann aria-label="Close">✕</button>
+      </header>
+      <div>
+        <div class="form-row">
+          <label for="annTitle">Title</label>
+          <input id="annTitle" type="text" placeholder="e.g., Reminder: Reflection due Friday" />
+        </div>
+        <div class="form-row">
+          <label for="annBody">Message</label>
+          <textarea id="annBody" rows="5" placeholder="Write the announcement message..."></textarea>
+        </div>
+        <button class="btn" id="saveAnnouncement">Save Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasks Modal -->
+  <div class="modal-backdrop" id="taskModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <header>
+        <h3 id="taskModalTitle">Add / Delete Tasks</h3>
+        <button class="close-x" data-close-task aria-label="Close">✕</button>
+      </header>
+      <div>
+        <div class="form-row">
+          <label for="taskName">Task name</label>
+          <input id="taskName" type="text" placeholder="e.g., 'Gratitude Journal – 3 entries'"/>
+        </div>
+        <div class="form-row">
+          <label for="taskPoints">Points</label>
+          <input id="taskPoints" type="text" placeholder="e.g., 10"/>
+        </div>
+        <button class="btn secondary" id="addTaskBtn">Add Task</button>
+
+        <h4 style="margin:16px 0 6px;">Existing tasks</h4>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    /* ===== Sidebar bits ===== */
+    const rawName = (localStorage.getItem("teacherName") || "Teacher").trim();
+    const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "Teacher";
+    const classText = `${formattedName}'s class`;
+    const tsClassLabel = document.getElementById("tsClassLabel");
+    const tsOnlyClass  = document.getElementById("tsOnlyClass");
+    if (tsClassLabel) tsClassLabel.textContent = classText;
+    if (tsOnlyClass)  tsOnlyClass.textContent  = classText;
+
+    const btn = document.getElementById("tsSwitchBtn");
+    const menu = document.getElementById("tsMenu");
+    if (btn && menu){
+      btn.addEventListener("click", () => {
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+      });
+      document.addEventListener("click", (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) menu.style.display = "none";
+      });
+    }
+
+    const logout = document.getElementById("tsLogout");
+    if (logout){
+      logout.addEventListener("click", ()=>{
+        localStorage.removeItem("teacherSessionID");
+        localStorage.removeItem("teacherName");
+        localStorage.removeItem("role");
+      });
+    }
+
+    // Active highlight & only block placeholders
+    (function () {
+      const path = location.pathname.split("/").pop() || "teacherEntryPage.html";
+      document.querySelectorAll(".ts-item").forEach(a => {
+        const href = (a.getAttribute("href") || "").split("/").pop();
+        a.classList.toggle("active", href && href === path);
+        a.addEventListener("click", (e)=>{
+          if ((a.getAttribute("href") || "#") === "#") e.preventDefault();
+        });
+      });
+    })();
+
+    /* ===== Dashboard data (mock — swap in live values later) ===== */
+    // Updated moods to: Neutral, Happiness, Sadness, Angry, Fear, Disgust
+    const moodCounts = { neutral: 6, happiness: 9, sadness: 4, angry: 3, fear: 2, disgust: 1 };
+    const kpis = {
+      high: { value: 3, delta: +1 },        // +1 vs last week (more high risk = negative)
+      med:  { value: 5, delta: -1 },
+      checkins: { value: 0.89, delta: +0.045 } // 89%, +4.5%
+    };
+
+    /* Render KPIs */
+    const fmtPct = v => (v*100).toFixed(0) + "%";
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+    setTxt("kpiHigh", kpis.high.value);
+    setTxt("kpiMed",  kpis.med.value);
+    setTxt("kpiCheckins", fmtPct(kpis.checkins.value));
+
+    const highDelta = document.getElementById("kpiHighDelta");
+    const medDelta  = document.getElementById("kpiMedDelta");
+    const chkDelta  = document.getElementById("kpiCheckinsDelta");
+
+    if (highDelta){
+      highDelta.textContent = (kpis.high.delta>=0?"+":"") + kpis.high.delta + " vs last week";
+      highDelta.className = "subtle " + (kpis.high.delta>=0 ? "delta-neg" : "delta-pos");
+    }
+    if (medDelta){
+      medDelta.textContent = (kpis.med.delta>=0?"+":"") + kpis.med.delta + " vs last week";
+      medDelta.className = "subtle " + (kpis.med.delta>=0 ? "delta-neg" : "delta-pos");
+    }
+    if (chkDelta){
+      chkDelta.textContent = (kpis.checkins.delta>=0?"+":"") + (kpis.checkins.delta*100).toFixed(1) + "% from last week";
+      chkDelta.className = "subtle " + (kpis.checkins.delta>=0 ? "delta-pos" : "delta-neg");
+    }
+
+    /* Render mood pie */
+    const total = Object.values(moodCounts).reduce((a,b)=>a+b,0) || 1;
+    const degs = {
+      neutral:   360 * (moodCounts.neutral/total),
+      happiness: 360 * (moodCounts.happiness/total),
+      sadness:   360 * (moodCounts.sadness/total),
+      angry:     360 * (moodCounts.angry/total),
+      fear:      360 * (moodCounts.fear/total),
+      disgust:   360 * (moodCounts.disgust/total)
+    };
+    const pie = document.getElementById("moodPie");
+    if (pie){
+      pie.style.setProperty("--neutral",   `${degs.neutral}deg`);
+      pie.style.setProperty("--happiness", `${degs.happiness}deg`);
+      pie.style.setProperty("--sadness",   `${degs.sadness}deg`);
+      pie.style.setProperty("--angry",     `${degs.angry}deg`);
+      pie.style.setProperty("--fear",      `${degs.fear}deg`);
+      pie.style.setProperty("--disgust",   `${degs.disgust}deg`);
+    }
+
+    const pct = k => ((moodCounts[k]/total)*100).toFixed(0) + "%";
+    setTxt("pctNeutral",   pct("neutral"));
+    setTxt("pctHappiness", pct("happiness"));
+    setTxt("pctSadness",   pct("sadness"));
+    setTxt("pctAngry",     pct("angry"));
+    setTxt("pctFear",      pct("fear"));
+    setTxt("pctDisgust",   pct("disgust"));
+
+    /* ===== Export PDF (pure JS, no libraries) ===== */
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const now = new Date();
+      const dateStr = now.toLocaleString([], {year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit'});
+
+      const lines = [
+        'Mind Safari — Class Wellbeing Report',
+        `Generated: ${dateStr}`,
+        '',
+        `High-risk students: ${kpis.high.value}   (${kpis.high.delta>=0?'+':''}${kpis.high.delta} vs last week)`,
+        `Medium-risk students: ${kpis.med.value}  (${kpis.med.delta>=0?'+':''}${kpis.med.delta} vs last week)`,
+        `Check-in completion rate: ${fmtPct(kpis.checkins.value)}  (${kpis.checkins.delta>=0?'+':''}${(kpis.checkins.delta*100).toFixed(1)}% from last week)`,
+        '',
+        'Overall class mood (latest entries):',
+        `• Neutral:   ${moodCounts.neutral}    (${pct('neutral')})`,
+        `• Happiness: ${moodCounts.happiness}  (${pct('happiness')})`,
+        `• Sadness:   ${moodCounts.sadness}    (${pct('sadness')})`,
+        `• Angry:     ${moodCounts.angry}      (${pct('angry')})`,
+        `• Fear:      ${moodCounts.fear}       (${pct('fear')})`,
+        `• Disgust:   ${moodCounts.disgust}    (${pct('disgust')})`,
+      ];
+
+      const pdfBlob = makeSimplePdf(lines);
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Class-Wellbeing-Report.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Minimal PDF generator with text-only content.
+    function makeSimplePdf(lines) {
+      const escapePDF = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      const pageWidth = 612, pageHeight = 792; // US Letter, points
+      const top = 750, left = 72, leading = 18;
+
+      let content = 'BT\n/F1 16 Tf\n' + `${left} ${top} Td\n`;
+      content += `(${escapePDF(lines[0] || '')}) Tj\n`;
+      content += `\n/F1 12 Tf\n`;
+      for (let i = 1; i < lines.length; i++) {
+        content += `0 ${-leading} Td\n(${escapePDF(lines[i])}) Tj\n`;
+      }
+      content += 'ET';
+
+      const objects = [];
+      const add = (s) => objects.push(s);
+
+      add('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+      add('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n');
+      add(`3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n`);
+      add('4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n');
+      const stream = `stream\n${content}\nendstream`;
+      add(`5 0 obj << /Length ${content.length+1} >>\n${stream}\nendobj\n`);
+
+      // Assemble PDF with xref
+      let pdf = '%PDF-1.4\n';
+      const offsets = [];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+      const xrefStart = pdf.length;
+      pdf += 'xref\n';
+      pdf += `0 ${objects.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (const off of offsets) {
+        const padded = String(off).padStart(10, '0');
+        pdf += `${padded} 00000 n \n`;
+      }
+      pdf += 'trailer << /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\n';
+      pdf += 'startxref\n' + xrefStart + '\n%%EOF';
+
+      const uint8 = new TextEncoder().encode(pdf);
+      return new Blob([uint8], {type: 'application/pdf'});
+    }
+
+    /* ===== Modals: open/close helpers ===== */
+    const annBackdrop  = document.getElementById('annModalBackdrop');
+    const taskBackdrop = document.getElementById('taskModalBackdrop');
+
+    const openAnnouncementsBtn = document.getElementById('openAnnouncements');
+    const openTasksBtn         = document.getElementById('openTasks');
+
+    const show = (el) => { el.style.display = 'flex'; el.setAttribute('aria-hidden','false'); };
+    const hide = (el) => { el.style.display = 'none'; el.setAttribute('aria-hidden','true'); };
+
+    openAnnouncementsBtn?.addEventListener('click', ()=> show(annBackdrop));
+    openTasksBtn?.addEventListener('click', ()=> { renderTaskList(); show(taskBackdrop); });
+
+    document.querySelector('[data-close-ann]')?.addEventListener('click', ()=> hide(annBackdrop));
+    document.querySelector('[data-close-task]')?.addEventListener('click', ()=> hide(taskBackdrop));
+
+    // click outside to close
+    annBackdrop?.addEventListener('click', (e)=> { if (e.target === annBackdrop) hide(annBackdrop); });
+    taskBackdrop?.addEventListener('click', (e)=> { if (e.target === taskBackdrop) hide(taskBackdrop); });
+
+    /* ===== Announcements storage (localStorage demo) ===== */
+    const saveAnnouncementBtn = document.getElementById('saveAnnouncement');
+    const annTitleEl = document.getElementById('annTitle');
+    const annBodyEl  = document.getElementById('annBody');
+
+    function loadAnnouncements(){
+      try { return JSON.parse(localStorage.getItem('announcements')||'[]'); }
+      catch { return []; }
+    }
+    function storeAnnouncements(list){
+      localStorage.setItem('announcements', JSON.stringify(list));
+    }
+    saveAnnouncementBtn?.addEventListener('click', ()=>{
+      const title = (annTitleEl.value||'').trim();
+      const body  = (annBodyEl.value||'').trim();
+      if (!title && !body) { alert('Please write a title or message.'); return; }
+      const list = loadAnnouncements();
+      list.push({ id: Date.now(), title, body, ts: new Date().toISOString() });
+      storeAnnouncements(list);
+      annTitleEl.value = ''; annBodyEl.value = '';
+      hide(annBackdrop);
+      alert('Announcement saved.');
+    });
+
+    /* ===== Tasks storage (localStorage demo) ===== */
+    const taskListEl   = document.getElementById('taskList');
+    const taskNameEl   = document.getElementById('taskName');
+    const taskPointsEl = document.getElementById('taskPoints');
+    const addTaskBtn   = document.getElementById('addTaskBtn');
+
+    function loadTasks(){
+      try { return JSON.parse(localStorage.getItem('tasks')||'[]'); }
+      catch { return []; }
+    }
+    function storeTasks(list){
+      localStorage.setItem('tasks', JSON.stringify(list));
+    }
+    function renderTaskList(){
+      const tasks = loadTasks();
+      taskListEl.innerHTML = '';
+      if (!tasks.length){
+        const li = document.createElement('li');
+        li.className='task-item';
+        li.innerHTML = '<span class="task-meta">No tasks yet.</span>';
+        taskListEl.appendChild(li);
+        return;
+      }
+      tasks.forEach(t=>{
+        const li = document.createElement('li');
+        li.className='task-item';
+        const left = document.createElement('div');
+        left.innerHTML = `<span class="task-name">${t.name}</span> <span class="task-meta">• ${t.points} pts</span>`;
+        const remove = document.createElement('button');
+        remove.className='task-remove';
+        remove.title='Delete task';
+        remove.innerText='✕';
+        remove.addEventListener('click', ()=>{
+          const updated = loadTasks().filter(x=>x.id!==t.id);
+          storeTasks(updated);
+          renderTaskList();
+        });
+        li.appendChild(left);
+        li.appendChild(remove);
+        taskListEl.appendChild(li);
+      });
+    }
+    addTaskBtn?.addEventListener('click', ()=>{
+      const name = (taskNameEl.value||'').trim();
+      const points = (taskPointsEl.value||'').trim();
+      if (!name) { alert('Please enter a task name.'); return; }
+      const pts = points && !isNaN(Number(points)) ? Number(points) : 0;
+      const list = loadTasks();
+      list.push({ id: Date.now(), name, points: pts });
+      storeTasks(list);
+      taskNameEl.value=''; taskPointsEl.value='';
+      renderTaskList();
+    });
+  </script>
+</body>
+</html>
+

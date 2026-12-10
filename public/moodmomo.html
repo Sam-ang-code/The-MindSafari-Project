@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Mood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/momomoodcss.css">
+</head>
+<body>
+    <div class="background-grid">
+        <img src="images/kids_interface/neutral/trees_background.svg" class="background-image trees">
+        <img src="images/kids_interface/neutral/bushes_background.svg" class="background-image bushes">
+        <img src="images/kids_interface/neutral/leaves_top_right.svg" class="background-image leaves-top-right">
+        <img src="images/kids_interface/neutral/leaves_top_left.svg" class="background-image leaves-top-left">
+        <img src="images/kids_interface/neutral/rope_top_left.svg" class="background-image ropes-left">
+        <img src="images/kids_interface/neutral/bushes_top_background.svg" class="background-image bushes-top">
+        <img src="images/kids_interface/neutral/rope_top_right.svg" class="background-image ropes-right">
+        <img src="images/kids_interface/neutral/ground_background.svg" class="background-image ground">
+        <img src="images/kids_interface/neutral/leave_bottom_right.svg" class="background-image leaves-bottom-right">
+        <img src="images/kids_interface/neutral/leaves_bottom_left.svg" class="background-image leaves-bottom-left">
+        <img src="images/kids_interface/neutral/small_leaves.svg" alt="Small Leaves" class="background-image small-leaves">
+    </div>
+
+    <!-- Fixed Logo -->
+    <img src="images/logo.png" alt="Logo" id="fixed-logo">
+
+    <!-- Mood Image -->
+    <img id="mood-image" alt="Mood Image">
+
+    <!-- Button to change the mood image -->
+    <button id="change-image-button">Thanks Momo!</button>
+
+    <!-- Second button (initially hidden) -->
+    <button id="second-button" style="display: none;">Sure!</button>
+
+    <script src="momomoodjs.js"></script>
+
+<!-- Bubble Image with Text Input -->
+<div id="bubble-container" style="display: none;">
+    <img src="images/kids_interface/bubble.png" alt="Bubble" id="bubble-image">
+    <textarea id="mood-description" maxlength="150" placeholder=""></textarea>
+    <button id="submit-description">Submit</button>
+</div>
+
+<!-- Character Image -->
+<img id="character-image" alt="Character Mood Image" style="display: none;">
+
+<script src = "sound.js"></script>   
+</body>
+</html>

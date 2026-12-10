@@ -1,0 +1,1105 @@
+/********** BACKGROUND **********/
+body {
+    background-color: #81d4f6;
+    font-family: "Dosis", sans-serif;
+    margin : 0;
+    height : 100vh;
+    width : 100vw;
+    overflow : hidden;
+    position : relative;
+}
+
+.cloud {
+    /* absolute --> position won't be affected by relative objs */
+    position : absolute;
+    opacity: 75%;
+}
+
+#Cloud1 {
+    width : 30%;
+    top : 0%;
+    right: 0%;
+
+    animation : Cloud1-Drift 40s linear infinite;
+}
+
+@keyframes Cloud1-Drift {
+    0% {
+        transform : translateX(0);
+    }
+    75% {
+        transform : translateX(-350%);
+    }
+    75.001% {
+        transform: translateX(100%); 
+    }
+    100% {
+        /* right : -10%; */
+        transform: translateX(0); 
+    }
+}
+
+#Cloud2 {
+    width : 30%;
+    top : 40%;
+    left : 3.5%;
+
+    z-index : 3;
+
+    animation : Cloud2-Drift 40s linear infinite;
+}
+
+@keyframes Cloud2-Drift {
+    0% {
+        transform: translateX(0%); 
+    }
+    25% {
+        transform : translateX(-100%)
+    }
+    25.001% {
+        transform: translateX(350%); 
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+#Gradient {
+    position : absolute;
+    width : 100vw;
+    height: auto;
+    bottom: 0px;
+    /* Set gradient to the back of all other bg elements */
+    z-index : 0;
+}
+
+.ground_bg {
+    position : absolute;
+}
+
+#Ground {
+    position : absolute;
+    width : 100vw;
+    height : auto;
+    max-height: 100%;
+    /*bottom -> 0% when vw = 50% (half -screen)*/
+    bottom : -3%;
+    left : 50%;
+    transform : translateX(-50%);
+    z-index : 5;
+}
+
+#L_Mountain_Front {
+    z-index : 4;
+    top : 40%;
+}
+
+#L_Mountain_Back {
+    z-index : 2;
+    top : 50%;
+    left : 11%;
+}
+
+#R_Mountain_Front {
+    z-index : 4;
+    height : 35%;
+    top : 40%;
+    right : -1%;
+}
+
+#R_Mountain_Back {
+    z-index : 2;
+    top : 50%;
+    right : 13%;
+}
+
+#Bush {
+    z-index : 6;
+    bottom : -13%;
+    left : 10%;
+}
+
+#Tree { 
+    z-index : 6;
+    top : 56%;
+    right : 2.5%;
+}
+
+
+/* --------------------------
+   SIDE MENU (From your "reference" snippet)
+   Adjusted to coexist with the reflection page
+   -------------------------- */
+
+/* The background behind the side menu (to fill any gaps) */
+.side-menu-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 98;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  transition: transform 0.3s ease; /* For slide-in/out animation */
+}
+
+/* The menu shadow layer */
+.side-menu-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 99;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 15px 0px 15px -5px #00000040;
+  transition: transform 0.3s ease;
+}
+
+/* The actual side menu container */
+.side-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 100;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+/* If we hide the menu, slide it offscreen */
+.side-menu.hidden,
+.side-menu-bg.hidden,
+.side-menu-shadow.hidden {
+  transform: translateX(-90%);
+  pointer-events: none;
+}
+
+.menu-unhide {
+    position : absolute;
+    left : -2%;
+    top : 3.5%
+}
+
+.menu-unhide:hover {
+    filter : brightness(1.1);
+    cursor : pointer;
+}
+
+.menu-unhide.hide {
+    transition-delay : 75ms;
+    transition-property : transform;
+    transform : translateX(125%);
+}
+
+/* Logo or text inside the menu */
+.side-logo {
+  position: absolute;
+  text-align: center;
+  z-index: 101;
+}
+.side-logo.logo {
+  top: 4%;
+  width: 50%;
+}
+.side-logo.text {
+  top: 10%;
+  font-weight: 700;
+}
+
+/* Menu buttons */
+.menu-button {
+  position: absolute;
+  display: flex;
+  z-index: 101;
+  cursor: pointer;
+}
+.menu-button .icon {
+    position : absolute;
+    width : auto;
+    height : auto;
+    
+    transform : translateX(-50%);
+    z-index : 101;
+}
+.menu-button .icon:hover {
+  filter: grayscale();
+}
+
+/* Example button positions */
+#home-button {
+  top: 20%;
+}
+#moodtracking-button {
+  top: 32%;
+}
+#journal-button {
+  top: 44%;
+}
+#courses-button {
+  top: 56%;
+}
+#logout-button {
+  bottom: 8%;
+  border-radius : 10px;
+}
+
+/********** ANNOUNCEMENT BOX **********/
+
+#announcement-header {
+    position : absolute;
+    top : 3%;
+    right : 11%;
+    font-size : 25px;
+    z-index : 20;
+}
+
+.announcement-box {
+    position : absolute;
+    background-color : white;
+    width : 21.5%;
+    height : 44%;
+    top : 11.5%;
+    right : 7%;
+    z-index : 20;
+    border-radius : 25px;
+    overflow : auto;
+}
+
+
+/* MAKES SCROLLBAR INVISBLE FOR ALL ELEMENTS OF PAGE --> TRY TO ISOLATE THIS LATER */
+::-webkit-scrollbar {
+    display : none;
+}
+
+.announcement-box .announcement {
+    position : relative;
+    width : auto;
+    height : 25%;
+    margin-top : 18px;
+    z-index : 21;
+    display : flex;
+    
+}
+
+.announcement-box .announcement .profile-icon {
+    position : absolute; 
+    width : 15%;
+    height : auto;
+    left : 5%;
+    z-index : 22;
+}
+
+.announcement-box .announcement .bubble-1 {
+    background-color :#EFF2F4;
+    position : absolute; 
+    /* size -> px / vh-w so padding doesn't affect size ; was there a better alternative to px? */
+    width : 200px;
+    height : 60px;
+    right : 5%;         /* postion */
+    z-index : 22;
+    border-radius : 20px;           /* other format */
+    padding-top : 10px;
+    padding-left : 10px;
+    padding-right : 10px;
+
+    text-align : left;
+
+}
+
+/*Check after -Sam*/
+.announcement-box .announcement .bubble-2 {
+    background-color :#DEEEFF;
+    position : absolute; 
+    width : 238px;
+    height : 60px;
+    right : 5%;
+    z-index : 22;
+    border-radius : 20px;
+    padding-top : 10px;
+    padding-left : 10px;
+    padding-right : 10px;
+    text-align : left;
+}
+
+
+/********** EXPLORER'S HUT **********/
+
+#explorers-hut {
+    position : absolute;
+    display : block;
+    bottom : 8%;
+    right : 10%;
+    width : 25%; 
+    /* height : auto; */
+    z-index : 100;
+}
+
+/* update this to an animation later on */
+#explorers-hut:hover {
+    transform : scale(1.1);
+    filter : drop-shadow(15px 5px 2px #00000040);
+    cursor: pointer;
+}
+
+
+/********** DAILY CLOUD **********/
+
+.daily-container {
+    position : absolute;
+    display : flex;
+    top : 6%;
+    left : 13%;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    max-width: 700px;
+}
+
+#daily-cloud {
+    width : 96%;
+    height : 100%;
+    z-index : 50;
+}
+
+.points {
+    position : absolute;
+    width : 10vw;
+    max-width: 100px;
+    height: 4.5vh;
+    background-color : #FFCA0B;
+    padding : 3px;
+    border-radius: 10px;
+    margin : auto;
+    margin-top : 1%;
+    top : 8%;
+    left : 8%;
+    display : flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction : row;
+    z-index : 51;
+}
+
+.points .icon {
+    position : relative;
+    width : auto;
+    height : auto;
+    background-color: transparent;
+    left : 1%;
+    z-index : 51;
+}
+
+.points .total {
+    position : relative;
+    width : auto;
+    height : auto;
+    left : 1%;
+    z-index : 51;
+    background-color: transparent;
+    font-weight : 700;
+    font-size: 18px;
+}
+
+#cloud-header {
+    position : absolute;
+    z-index : 51;
+    top : 20%;
+    left : 10%;
+    font-weight : 800;
+    font-size: 2em;
+    color : #3C3C3C;
+    text-align: center;
+}
+
+.daily-mood {
+    position: absolute;
+    top: 42%;
+    left: 5%;
+    width: 80%;
+    max-width: 400px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 51;
+}
+
+.daily-mood .icon {
+    background-color: transparent;
+    top: 20px;
+    max-width : 120px;
+    height : auto;
+    z-index : 52;
+}
+
+.daily-mood .text {
+    background-color: transparent;
+    position : absolute;
+    z-index : 52;
+    left : 40%;
+    top : 60%;
+    font-weight : 800;
+    font-size: 3.5em;
+}
+
+.cloud-btn {
+    position: absolute;
+    z-index: 53;
+    left : 60%;
+    width : 25%;
+}
+
+.cloud-btn:hover {
+    filter : brightness(1.2);
+    cursor : pointer;
+}
+
+#learn-more {
+    top : 45%;
+}
+
+#change-mood {
+    top : 68%;
+}
+
+/********** DAILY TASKS **********/
+
+#task-heading {
+    position : absolute;
+    top : 68%;
+    left : 15.5%;
+    z-index : 60;
+    font-size : 25px;
+}
+
+.task-container {
+    position : absolute;
+    display : block;
+    /* width : 500px; */
+    /* width : 400px; */
+    width : 30vw;
+    height : 50px;
+    margin : 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: transparent;
+    top : 70%;
+    left : 15.5%;
+    z-index : 60;
+}
+
+.task-container .task {
+    position : relative;
+    width : 80%;
+    height : 20%;
+    border-radius : 15px;
+    z-index : 61;
+    display : flex;
+    margin : auto;
+    margin-bottom: 15px;
+    padding : 10px;
+    top : 0%;
+    left : -8.5%;
+    background-color : rgb(255, 255, 255);
+
+    /* TEMPORARY FIX UNTIL WE DECIDE HOW TO APPROACH TASKS... */
+    overflow : hidden;
+}
+
+.task-container .task .checkbox {
+    position : absolute;
+    width : 30%;
+    height : 30%;
+    top : 36%;
+    left : -5%;
+}
+
+.task-container .task input[type='checkbox'] {
+    cursor : pointer;
+}
+.task-container .task .name {
+    position : absolute;
+    bottom : 40%;
+    left : 20%;
+}
+
+.task-container .task .details {
+    position : absolute;
+    left : 20%;
+    top : 31%;
+    max-width : 30vw;
+}
+
+.task-container .task .points {
+    position : absolute;
+    display : flex;
+    flex-direction : row;
+    margin : auto;
+    padding-bottom: 0px;
+    width : 100px;
+    top : 30%;
+    left : 65%;
+    background-color: #71D0F8;
+}
+
+.task .points .total {
+    width : auto;
+    height : auto;
+    right : 10%;
+    background-color: transparent;
+    bottom : 5%;
+    z-index: 100;
+}
+
+.task .points .icon {
+    /* content : url("images/homescreen/points.svg"); */
+    width : auto;
+    height : auto;
+    left : -10%;
+    background-color: transparent;
+    /* bottom : 3%; */
+    z-index: 100;
+}
+
+/* HALF-SCREEN FORMATTING */
+@media (max-width : 718px) {
+    /* background elements */
+    #Ground {
+        bottom : 0%;
+    }
+
+    #L_Mountain_Front {
+        top : 60%;
+        left : -15%;
+    }
+    #L_Mountain_Back {
+        top : 65%;
+        left : 5%;
+    }
+    
+    #R_Mountain_Front {
+        height : 25%;
+        top : 65%;
+        right : -5%;
+    }
+    #R_Mountain_Back {
+        top : 68%;
+        right : 11%;
+    }
+    
+    #Bush {
+        bottom : -13%;
+        height : 30%;
+        left : 8%;
+    }
+    
+    #Tree { 
+        top : 70%;
+        right : -10%;
+    }
+
+    #Cloud2 {
+        top : 38%;
+    }
+
+    /* side menu */
+    .side-menu-bg {
+        width : 10%;
+    }
+    .side-menu-shadow {
+        width : 10%;
+    }
+    .side-menu {
+        width : 10%;
+    }
+    .side-logo.logo {
+        width : 70%;
+    }
+
+    #explorers-hut {
+        width : 45%;
+        bottom : 5%;
+    }
+
+    /* daily cloud + mood */
+    .daily-container {
+        width : 70%;
+        top : 3%;
+        left : 15%;
+    }
+    .daily-mood {
+        width : 45%;
+    }
+    .daily-mood.icon {
+        top : 10px;
+    }
+    .daily-mood.text {
+        left : 60%;
+        font-size : 2.75em;
+    }
+    .cloud-btn {
+        left : 65%;
+    }
+    #cloud-header {
+        font-size: 1.75em;
+    }
+
+    /* TASKS */
+    .task-container {
+        top : 40%;
+        width : 40%;
+        height : 50%;
+        left : 6%;
+    }
+    #task-heading {
+        top : 31%;
+        left : 6%;
+    }
+    .task-container .task .checkbox {
+        width : 10%;
+        left : 3%;
+    }
+    .task-container .task .points {
+        width : 50px;
+        right : -2%;
+        top : 5%;
+    }
+    .task-container .task .name {
+        left : 18%;
+    }
+    .task-container .task .details {
+        left : 18%;
+        top : 35%;
+    }
+
+    /* ANNOUNCEMENTS*/
+    #announcement-header {
+        top : 31%;
+        right : 0%;
+        left : 55%;
+    }
+    .announcement-box {
+        width : 40%;
+        height : 23%;
+        top : 40%;
+        left : 55%;
+    }
+    .announcement-box .announcement {
+        height : 75%;
+    }
+    .announcement-box .announcement .bubble-1 {
+        height : 125px;
+        width : 175px;
+        bottom : 1%;
+    }
+}
+
+@media (max-width: 700px) {
+    #content-container {
+       display: flex;
+       flex-direction: column;
+    }
+
+    #task-heading, #task-menu {
+        order: -1;
+    }
+
+    #announcement-header, #announcement-container {
+        order: 1;
+    }
+}
+
+/* HALF-SCREEN FORMATTING */
+@media (max-width : 960px) {
+    /* background elements */
+    #Ground {
+        bottom : 0%;
+    }
+
+    #L_Mountain_Front {
+        top : 60%;
+        left : -15%;
+    }
+    #L_Mountain_Back {
+        top : 65%;
+        left : 5%;
+    }
+    
+    #R_Mountain_Front {
+        height : 25%;
+        top : 65%;
+        right : -5%;
+    }
+    #R_Mountain_Back {
+        top : 68%;
+        right : 11%;
+    }
+    
+    #Bush {
+        bottom : -13%;
+        height : 30%;
+        left : 8%;
+    }
+    
+    #Tree { 
+        top : 70%;
+        right : -10%;
+    }
+
+    #Cloud2 {
+        top : 38%;
+    }
+
+    /* side menu */
+    .side-menu-bg {
+        width : 10%;
+    }
+    .side-menu-shadow {
+        width : 10%;
+    }
+    .side-menu {
+        width : 10%;
+    }
+    .side-logo.logo {
+        width : 70%;
+    }
+
+    #explorers-hut {
+        width : 45%;
+        bottom : 5%;
+    }
+
+    /* daily cloud + mood */
+    .daily-container {
+        width : 70%;
+        top : 3%;
+        left : 15%;
+    }
+    .daily-mood {
+        width : 45%;
+    }
+    .daily-mood.icon {
+        top : 10px;
+    }
+    .daily-mood.text {
+        left : 60%;
+        font-size : 2.75em;
+    }
+    .cloud-btn {
+        left : 65%;
+    }
+    #cloud-header {
+        font-size: 1.75em;
+    }
+
+    /* TASKS */
+    .task-container {
+        top : 40%;
+        width : 40%;
+        height : 50%;
+        left : 6%;
+    }
+    #task-heading {
+        top : 31%;
+        left : 6%;
+    }
+    .task-container .task .checkbox {
+        width : 10%;
+        left : 3%;
+    }
+    .task-container .task .points {
+        width : 50px;
+        right : -2%;
+        top : 5%;
+    }
+    .task-container .task .name {
+        left : 18%;
+    }
+    .task-container .task .details {
+        left : 18%;
+        top : 35%;
+    }
+
+    /* ANNOUNCEMENTS*/
+    #announcement-header {
+        top : 31%;
+        right : 0%;
+        left : 55%;
+    }
+    .announcement-box {
+        width : 40%;
+        height : 23%;
+        top : 40%;
+        left : 55%;
+    }
+    .announcement-box .announcement {
+        height : 75%;
+    }
+    .announcement-box .announcement .bubble-1 {
+        height : 125px;
+        width : 175px;
+        bottom : 1%;
+    }
+}
+
+/* HALF-SCREEN FORMATTING */
+@media (min-width : 1280px) {
+    /* background elements */
+    #Ground {
+        bottom : 0%;
+    }
+
+    #L_Mountain_Front {
+        top : 40%;
+        left : -2%;
+    }
+    #L_Mountain_Back {
+        top : 45%;
+        left : 8%;
+    }
+    
+    #R_Mountain_Front {
+        height : 50%;
+        width : auto;
+        top : 40%;
+        right : -8%;
+    }
+    #R_Mountain_Back {
+        height : 35%;
+        top : 50%;
+        right : 10%;
+    }
+    
+    #Bush {
+        bottom : -13%;
+        height : 30%;
+        left : 8%;
+    }
+    
+    #Tree { 
+        top : 58%;
+        right : 2%;
+    }
+
+    #Cloud2 {
+        top : 38%;
+    }
+
+    /* side menu */
+    .side-menu-bg {
+        width : 7%;
+    }
+    .side-menu-shadow {
+        width : 7%;
+    }
+    .side-menu {
+        width : 7%;
+    }
+    .side-logo.logo {
+        width : 50%;
+    }
+
+    #explorers-hut {
+        width : 30%;
+        bottom : 5%;
+    }
+
+    /* daily cloud + mood */
+    .daily-container {
+        width : 50%;
+        top : 5%;
+        left : 12%;
+    }
+    .daily-mood {
+        width : 45%;
+    }
+    .daily-mood.icon {
+        top : 10px;
+        width : 100%;
+    }
+    .daily-mood.text {
+        left : 60%;
+        font-size : 2.75em;
+    }
+    .cloud-btn {
+        left : 65%;
+    }
+    #cloud-header {
+        font-size: 1.75em;
+    }
+
+    /* TASKS */
+    .task-container {
+        top : 65%;
+        width : 45%;
+        height : 40%;
+        left : 15%;
+    }
+    #task-heading {
+        top : 55%;
+        left : 15%;
+    }
+    .task-container .task .checkbox {
+        width : 10%;
+        left : 3%;
+    }
+    .task-container .task .points {
+        width : 75px;
+        right : -7%;
+        top : 8%;
+    }
+    .task-container .task .name {
+        left : 18%;
+    }
+    .task-container .task .details {
+        left : 18%;
+        top : 35%;
+    }
+
+    /* ANNOUNCEMENTS*/
+    #announcement-header {
+        top : 1%;
+        right : 11%;
+        /* left : 75%; */
+    }
+    .announcement-box {
+        width : 25%;
+        height : 45%;
+        top : 10%;
+        /* left : 55%; */
+        right : 5%;
+    }
+    .announcement-box .announcement {
+        height : 20%;
+    }
+    .announcement-box .announcement .bubble-1 {
+        height : 60px;
+        width : 65%;
+        bottom : 1%;
+    }
+}
+
+/* Full HD Screens (1920x1080) */
+@media (min-width: 1920px) and (min-height: 1080px) {
+    
+    /* Centering the daily cloud properly */
+    .daily-container {
+        width: 55%;
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 900px;
+    }
+
+    #daily-cloud {
+        width: 100%;
+    }
+
+    /* Centering tasks */
+    #task-heading {
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+    }
+
+    .task-container {
+        width: 40vw;
+        height: 300px;
+        top: 60%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* Make tasks slightly bigger for better visibility */
+    .task-container .task {
+        height: 40%;
+        font-size: 18px;
+    }
+
+    /* Adjusting the size of announcement box */
+    .announcement-box {
+        width: 22%;
+        height: 50%;
+        top: 12%;
+        right: 5%;
+    }
+
+    #announcement-header {
+        top: 2%;
+        right: 8%;
+        font-size: 28px;
+    }
+
+    /* Increase button sizes for better clickability */
+    .cloud-btn {
+        width: 30%;
+    }
+
+    /* Adjusting daily mood display */
+    .daily-mood {
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .daily-mood .icon {
+        max-width: 140px;
+    }
+
+    .daily-mood .text {
+        font-size: 4em;
+    }
+
+    /* Adjusting explorer's hut */
+    #explorers-hut {
+        width: 30%;
+        bottom: 6%;
+    }
+}
+
+/* mood of the week */
+#week-svg {
+    position: absolute;
+    top: 45%;      /* Same vertical position as your task container */
+    left: 15%;   /* Same horizontal position */
+    width: 37vw;   /* Match the width of your task container */
+    z-index: 60;   /* Adjust z-index if needed */
+}
+
+.weekly-container {
+    position: absolute;
+    top: 46%;       /* Adjust vertical placement as desired */
+    left: 48%;      /* Center horizontally */
+    transform: translateX(-50%);
+    z-index: 51;
+    text-align: center;
+    z-index : 60;
+  }
+  
+  .weekly-mood.icon {
+    width: 4vw;   /* Adjust size to match your design */
+    height: auto;
+  }
+  
+
+img, svg {
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents long-press menus on touch devices */
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

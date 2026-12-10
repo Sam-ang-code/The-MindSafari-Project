@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Safari — Questions with Note</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(to bottom, #f7f0e8, #e8dccb);
+      font-family: 'Dosis', sans-serif;
+    }
+
+    .question-container {
+      text-align: center;
+      padding: 20px;
+      font-size: 2rem;
+      color: #5a4635;
+    }
+
+    #questionSelect {
+      font-size: 1rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      max-width: 90%;
+    }
+
+    .note-container {
+      position: relative;
+      width: 800px;
+      height: 600px;
+      margin: 0 auto;
+    }
+
+    #noteBackground {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    #answerInput {
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 90%;
+      height: 80%;
+      background: transparent;
+      border: none;
+      resize: none;
+      font-size: 1.4rem;
+      color: #4b3c2a;
+      padding: 20px;
+      outline: none;
+      z-index: 2;
+      line-height: 1.6;
+      font-family: 'Dosis', sans-serif;
+    }
+
+    #answerInput::placeholder {
+      color: rgba(75, 60, 42, 0.5);
+    }
+
+    #drawingCanvas {
+      display: none;
+      border: 2px solid #b68b61;
+      margin: 20px auto;
+      display: block;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .navigation-buttons {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .navigation-buttons button {
+      margin: 0 15px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border: none;
+      background-color: #d9b382;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .navigation-buttons button:hover {
+      background-color: #b68b61;
+    }
+
+    #multipleChoiceOptions {
+      position: absolute;
+      top: 30%;
+      left: 10%;
+      width: 80%;
+      display: none;
+      z-index: 3;
+      text-align: left;
+    }
+
+    #multipleChoiceOptions label {
+      display: block;
+      margin: 10px 0;
+      font-size: 1.2rem;
+      color: #4b3c2a;
+    }
+  </style>
+</head>
+<body>
+  <div class="question-container">
+    <select id="questionSelect"></select>
+    <p id="questionDisplay"></p>
+  </div>
+
+  <div class="note-container">
+    <img src="images/note.svg" alt="Note Background" id="noteBackground" />
+    <textarea id="answerInput" placeholder="Type your answer here..."></textarea>
+    <div id="multipleChoiceOptions"></div>
+  </div>
+
+  <canvas id="drawingCanvas" width="800" height="400"></canvas>
+
+  <div class="navigation-buttons">
+    <button id="prevButton">&#8592;</button>
+    <button id="submitButton">Submit</button>
+    <button id="nextButton">&#8594;</button>
+  </div>
+
+  <script>
+    const API_BASE_URL = "https://service-beta-mindsafari-549946783336.australia-southeast1.run.app";
+
+    const questions = [
+      "What are examples of positive or negative emotions?",
+      "Select which one is a positive emotion?",
+      "Can you also give an example of purpose or pleasure?",
+      "Select which one is pleasure?",
+      "Circle which activities make you happy",
+      "Write a short paragraph about something or someone that makes you happy",
+      "Submit feedback",
+      "Can you write an example of perfectionism?",
+      "Can you write an example of social comparison?",
+      "Can you write an example of materialism?",
+      "Can you write an example of maximising?",
+      "What is showing? Perfectionism, Social Comparison, Materialism, Maximising",
+      "What would you do in this situation?",
+      "What is showing? Perfectionism, Social Comparison, Materialism, Maximising",
+      "What would you do in this situation?",
+      "What is showing? Perfectionism, Social Comparison, Materialism, Maximising",
+      "What would you do in this situation?",
+      "What is showing? Perfectionism, Social Comparison, Materialism, Maximising",
+      "What would you do in this situation?",
+      "Submit feedback",
+      "Draw and show an example of your social support.",
+      "On the tree draw and write the people who support you or make you happy like family, friends, or teachers?",
+      "Write 1 or 2 things you appreciate about the people who make you feel happy!",
+      "Submit feedback",
+      "What is one way you can be compassionate to yourself this week?",
+      "Draw and show an example of self-care.",
+      "What is one type of self-care you already do?",
+      "Choose 3 new self-care activities you want to try.",
+      "Submit feedback"
+    ];
+
+    const questionConfigs = {
+      "Select which one is a positive emotion?": ["Happy", "Anger"],
+      "Select which one is pleasure?": ["Ice Cream", "First place in talent show"],
+      "Circle which activities make you happy": ["Playing Sports", "Playing Music", "Drawing or Painting", "Spending time with friends", "Getting good grades", "Spending time with family", "Playing with my pets", "Listening to music"],
+      "Choose 3 new self-care activities you want to try.": ["Playing Sports", "Getting enough sleep", "Drawing or painting", "Spending time with friends", "Eating healthy foods", "Spending time with family", "Reading Books"],
+      "What is showing? Perfectionism, Social Comparison, Materialism, Maximising": ["Perfectionism", "Social Comparison", "Materialism", "Maximising"]
+    };
+
+    const username = localStorage.getItem("username");
+    const sessionID = localStorage.getItem("sessionID");
+    let currentQuestionIndex = 0;
+    let answers = new Array(questions.length).fill("");
+
+    const questionSelect = document.getElementById("questionSelect");
+    const canvas = document.getElementById("drawingCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    const mcContainer = document.getElementById("multipleChoiceOptions");
+
+    questions.forEach((q, i) => {
+      const option = document.createElement("option");
+      option.value = i;
+      option.text = `Q${i + 1}: ${q}`;
+      questionSelect.appendChild(option);
+    });
+
+    questionSelect.addEventListener("change", function () {
+      currentQuestionIndex = parseInt(this.value);
+      displayQuestion();
+    });
+
+    async function loadSavedAnswers() {
+      try {
+        const res = await fetch(`${API_BASE_URL}/getAnswers`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionID })
+        });
+        const data = await res.json();
+        data.forEach(entry => {
+          const index = questions.indexOf(entry.question);
+          if (index !== -1) answers[index] = entry.answer;
+        });
+        displayQuestion();
+      } catch (err) {
+        console.error("Failed to fetch saved answers:", err);
+      }
+    }
+
+    function displayQuestion() {
+      const question = questions[currentQuestionIndex];
+      const answerInput = document.getElementById("answerInput");
+      const isDrawQuestion = question.toLowerCase().includes("draw");
+      const isMCQ = questionConfigs.hasOwnProperty(question);
+
+      document.getElementById("questionDisplay").innerText = question;
+      questionSelect.value = currentQuestionIndex;
+
+      answerInput.style.display = (isDrawQuestion || isMCQ) ? "none" : "block";
+      canvas.style.display = isDrawQuestion ? "block" : "none";
+      mcContainer.style.display = isMCQ ? "block" : "none";
+
+      mcContainer.innerHTML = "";
+      if (isMCQ) {
+        const options = questionConfigs[question];
+        const isMulti = question.includes("activities") || question.includes("Choose 3");
+        const inputType = isMulti ? "checkbox" : "radio";
+        options.forEach(opt => {
+          const label = document.createElement("label");
+          label.innerHTML = `<input type='${inputType}' name='mcAnswer' value='${opt}'> ${opt}`;
+          mcContainer.appendChild(label);
+        });
+      } else {
+        answerInput.value = answers[currentQuestionIndex] || "";
+      }
+    }
+
+    document.getElementById("submitButton").onclick = async function () {
+      const question = questions[currentQuestionIndex];
+      const isDrawQuestion = question.toLowerCase().includes("draw");
+      const isMCQ = questionConfigs.hasOwnProperty(question);
+      let answer = "";
+
+      if (isMCQ) {
+        const selected = [...mcContainer.querySelectorAll("input[name='mcAnswer']")].filter(r => r.checked);
+        if (selected.length === 0) return alert("Please select an option.");
+        if (question.includes("Choose 3") && selected.length > 3) return alert("Select up to 3 options.");
+        answer = selected.map(r => r.value).join(", ");
+      } else {
+        answer = document.getElementById("answerInput").value.trim();
+        if (!answer && !isDrawQuestion) return alert("Please type an answer.");
+      }
+
+      answers[currentQuestionIndex] = answer;
+      let imageData = isDrawQuestion ? canvas.toDataURL("image/png") : null;
+
+      await fetch(`${API_BASE_URL}/submitAnswer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionID,
+          username,
+          question,
+          answer,
+          drawing: imageData
+        })
+      });
+
+      alert("Answer saved!");
+    };
+
+    document.getElementById("nextButton").onclick = function () {
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        displayQuestion();
+      } else {
+        alert("This is the last question.");
+      }
+    };
+
+    document.getElementById("prevButton").onclick = function () {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        displayQuestion();
+      } else {
+        alert("This is the first question.");
+      }
+    };
+
+    window.onload = loadSavedAnswers;
+  </script>
+</body>
+</html>

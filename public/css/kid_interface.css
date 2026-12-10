@@ -1,0 +1,322 @@
+/* General Body Styling */
+body, html {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Dosis', sans-serif;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents context menu on long-press */
+}
+
+.background-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #e8fcfc;
+}
+
+/* Heading */
+.heading-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.heading-container h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: black;
+    position: fixed;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    z-index: 2; /* Ensure the heading stays above other elements */
+}
+
+/* Emoji Slider */
+.swiper-container {
+    width: 80%;
+    height: auto;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+    
+}
+
+/* Emoji Images */
+.swiper-slide img {
+    width: 100px; /* Smaller size for emoji images */
+    height: auto; /* Maintain aspect ratio */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: none; /* Disables clicks on emojis */
+    
+}
+
+
+
+.swiper-slide.swiper-slide-active img {
+    width: 150px; /* Larger size for active emoji image */
+    height: auto; /* Maintain aspect ratio */
+    transform: scale(1.2); /* Enlarge the active emoji slightly */
+    pointer-events: none; /* Disables clicks on emojis */
+}
+
+/* Swiper Slide Styles */
+.swiper-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.5; /* Semi-transparent for non-active slides */
+    transform: scale(0.8); /* Adjust scaling for non-active slides */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: none; /* Disables clicks on emojis */
+    user-select: none; /* Prevents selection */
+    -webkit-user-drag: none; /* Prevents drag on WebKit browsers */
+}
+
+.swiper-slide.swiper-slide-active {
+    opacity: 1; /* Fully visible */
+    transform: scale(1); /* No scaling for active slides */
+}
+
+.swiper-container {
+  padding: 0 0px; /* Add enough padding so edge slides are visible */
+}
+
+.swiper-slide-prev img,
+.swiper-slide-next img {
+  width: 120px; /* Set a smaller size for slides adjacent to the active slide */
+}
+/* Glow Effect for Active Emoji */
+.swiper-slide.active-emoji::before {
+    content: '';
+    position: absolute;
+    top: 50%; /* Correct alignment */
+    left: 50%;
+    width: 250px; /* Increase width to ensure visibility */
+    height: 250px; /* Increase height to ensure visibility */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 100%);
+    filter: blur(15px); /* Make the glow visible */
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: -1; /* Ensure the glow appears behind the emoji */
+    opacity: 0.6;
+}
+
+/* Glow is not working properly */
+.swiper-slide[data-mood="neutral"].active-emoji::before {
+    background: radial-gradient(circle, rgba(128, 128, 128, 0.7), transparent 200%);
+}
+
+.swiper-slide[data-mood="happy"].active-emoji::before {
+    background: radial-gradient(circle, rgba(255, 255, 0, 0.7), transparent 200%);
+}
+
+.swiper-slide[data-mood="sad"].active-emoji::before {
+    background: radial-gradient(circle, rgba(0, 0, 139, 0.7), transparent 200%);
+}
+
+.swiper-slide[data-mood="scared"].active-emoji::before {
+    background: radial-gradient(circle, rgba(128, 0, 128, 0.7), transparent 200%);
+}
+
+.swiper-slide[data-mood="angry"].active-emoji::before {
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.7), transparent 200%);
+}
+
+.swiper-slide[data-mood="disgust"].active-emoji::before {
+    background: radial-gradient(circle, rgba(0, 128, 0, 0.7), transparent 200%);
+}
+
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+    z-index: 2;
+    font-size: 24px;
+    border-radius: 50%;
+}
+
+.arrow.left {
+    left: 10px;
+}
+
+.arrow.right {
+    right: 10px;
+}
+
+.caption {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Choose Mood Button */
+.choose-btn {
+    display: block;
+    width: 200px;
+    padding: 14px 20px;
+    margin: 50px auto;
+    font-size: 20px;
+    font-weight: 700;
+    background-color: rgb(24,180,244);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    position: fixed;
+    left: 50%;
+    bottom: 15%;
+    transform: translateX(-50%);
+    color: white;
+    z-index: 2;
+}
+
+.choose-btn:hover {
+    background-color: darkblue;
+}
+
+/* Animation for Pop Effect */
+@keyframes pop {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Background Grid */
+.background-grid .background-image {
+    position: absolute;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    
+}
+
+.background-grid .background-image.trees {
+    top: -100px;
+    left: 0;
+    width: auto;
+    height: 120%;
+}
+
+.background-grid .background-image.bushes {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.bushes-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.ropes-left {
+    top: 5px;
+    left: 0;
+    width: 35%;
+}
+
+.background-grid .background-image.ropes-right {
+    top: 0px;
+    right: 0;
+    width: 35%;
+}
+
+.background-grid .background-image.leaves-bottom-right {
+    bottom: -2%;
+    right: -2%;
+    width: 25%;
+    filter: brightness(0.5);
+    opacity: 0.7;
+}
+
+.background-grid .background-image.leaves-bottom-left {
+    bottom: -2%;
+    left: -2%;
+    width: 25%;
+}
+
+.background-grid .background-image.leaves-top-right {
+    top: 4%;
+    right: 0;
+    width: 25%;
+}
+
+.background-grid .background-image.leaves-top-left {
+    top: 4%;
+    left: -2%;
+    width: 25%;
+}
+
+.background-grid .background-image.small-leaves {
+    top: -4%;
+    left: 4%;
+    width: 60%;
+    height: auto;
+}
+
+.background-grid .background-image.ground {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.leaves-bottom-left,
+.background-grid .background-image.leaves-bottom-right,
+.background-grid .background-image.leaves-top-left,
+.background-grid .background-image.leaves-top-right,
+.background-grid .background-image.small-leaves {
+    animation: moveLeaves 10s infinite ease-in-out;
+    height: auto;
+    object-fit: contain;
+    position: absolute;
+}
+
+@keyframes moveLeaves {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(10px) translateY(-10px) rotate(5deg);
+    }
+    50% {
+        transform: translateX(-10px) translateY(10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateX(5px) translateY(-5px) rotate(3deg); 
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+}
+
+img, svg {
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents long-press menus on touch devices */
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

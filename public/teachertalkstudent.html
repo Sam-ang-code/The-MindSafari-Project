@@ -1,0 +1,563 @@
+<!-- teachertalkstudent.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mind Safari | Student Profile</title>
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/Studententrypagecss.css" />
+  <link rel="stylesheet" href="css/teacher_sidebar.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --card-bg: #fff;
+      --muted: #666;
+      --pill: #55b7ff;
+      --danger: #ff6b6b;
+      --shadow: 0 8px 20px rgba(0,0,0,.08);
+      --radius: 16px;
+
+      /* Match teacherEntryPage sidebar width */
+      --sidebar-w: 210px;
+
+      /* Base gap for vertical rhythm */
+      --gap: 16px;
+
+      /* Ensure the center gutter is always exactly 30px */
+      --center-gutter: 30px;
+
+      /* Align first row card heights visually */
+      --row1-min-h: 240px;
+    }
+
+    body { 
+      font-family: 'Dosis', sans-serif; 
+      background:#f5f7fb; 
+      /* vertical scroll only */
+      overflow-y: auto; 
+      overflow-x: hidden; 
+      margin:0;
+    }
+
+    /* Layout beside the sidebar (same offset approach as teacherEntryPage) */
+    .page-with-sidebar {
+      margin-left: calc(var(--sidebar-w) + 56px);
+      padding: 24px;
+    }
+
+    /* Banner + header */
+    .profile-banner {
+      background: url('images/teacherinterface/pattern-bg.svg'), linear-gradient(180deg,#9ad6ff, #55b7ff);
+      background-size: auto, cover;
+      min-height: 150px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .profile-header {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: var(--gap);
+      align-items: center;
+      background: var(--card-bg);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: -40px;
+      margin-bottom: var(--gap);
+      position: relative;
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #eef7ff; display:flex; align-items:center; justify-content:center;
+      overflow: hidden; border: 4px solid #fff;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .id-block h1 { margin: 0 0 6px 0; font-size: 28px; text-align:center; }
+    @media(min-width: 860px){ .id-block h1 { text-align:left; } }
+    .meta { color: var(--muted); font-size: 14px; display:flex; gap:16px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius: 12px; border: none; cursor: pointer;
+      background: var(--pill); color:#fff; text-decoration:none; box-shadow: var(--shadow);
+    }
+
+    /* Two-column layout; center gutter fixed at 30px */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr var(--center-gutter) 0.8fr; /* middle is the fixed 30px spacer */
+      column-gap: 0;       /* we explicitly model the gutter as a column to keep it exact */
+      row-gap: var(--gap);
+      align-items: start;
+    }
+    .left { grid-column: 1; }
+    .gutter { grid-column: 2; width: var(--center-gutter); }
+    .right { grid-column: 3; }
+
+    .card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .section-title { margin: 0 0 10px 0; font-size: 18px; text-align:center; }
+    .muted { color: var(--muted); }
+
+    .progress-item { margin: 10px 0 16px; }
+    .progress-label { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+    .bar { height: 10px; background:#e8f3ff; border-radius: 999px; overflow:hidden; }
+    .bar > span { display:block; height:100%; background:#55b7ff; width:0; transition: width .5s ease; }
+
+    /* “Warning” look */
+    .risk { border-left: 6px solid var(--danger); background: #fff5f5; }
+
+    .note { display:grid; grid-template-columns: 40px 1fr auto; gap:10px; align-items:flex-start; padding:12px; border-radius:12px; background:#f7fbff; margin-bottom:10px; position: relative; }
+    .note .badge { width:40px; height:40px; border-radius:50%; background:#e6f3ff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .note .del { 
+      background:none; border:none; color:#9aa3aa; cursor:pointer; font-weight:800; 
+      visibility: hidden; /* only user-created notes show the X */
+    }
+    .note.user .del { visibility: visible; }
+
+    .chip { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:#eef7ff; color:#266c9f; font-size:12px; }
+
+    /* Ensure the first card in each column shares a min-height for top-row alignment */
+    .left .card:first-child,
+    .right .card:first-child { min-height: var(--row1-min-h); display:flex; flex-direction:column; }
+
+    /* Vertical spacing between stacked cards */
+    .left .card + .card,
+    .right .card + .card { margin-top: var(--gap); }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .left, .right { grid-column: 1; }
+      .gutter { display:none; }
+      .left .card:first-child,
+      .right .card:first-child { min-height: auto; }
+    }
+
+    /* ============== Chat Modal ============== */
+    .chat-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.25);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 40px;
+      z-index: 4000;
+    }
+    .chat-window {
+      width: min(760px, 92vw);
+      height: min(580px, 80vh);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+    .chat-header {
+      display:flex; align-items:center; gap:12px;
+      padding: 12px 14px; border-bottom: 1px solid #ebeff5;
+    }
+    .chat-header .small-avatar {
+      width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background:#eef7ff;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .chat-header .small-avatar img { width:100%; height:100%; object-fit: contain; }
+    .chat-header .title { line-height: 1.1; }
+    .chat-header .title strong { display:block; font-size:16px; }
+    .chat-header .title span { color:#6b7280; font-size:12px; }
+    .chat-header .close-btn {
+      margin-left:auto; background:transparent; border:none; font-size:20px; cursor:pointer; padding:6px 10px;
+    }
+
+    .chat-body {
+      background:#f7f9fc;
+      padding: 16px 14px;
+      overflow-y: auto;
+    }
+    .day-divider {
+      text-align:center; color:#94a3b8; font-size:12px; margin: 10px 0 16px;
+    }
+    .msg {
+      max-width: 70%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin: 8px 0;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.35;
+      text-align: left; /* align like LINE/WhatsApp */
+    }
+    .left  { background:#fff; border:1px solid #e5e7eb; margin-right:auto; }
+    .right { background:#dcf7c5; margin-left:auto; }
+    .timestamp { display:block; color:#94a3b8; font-size:11px; margin-top:4px; text-align:right; }
+
+    .chat-input {
+      display:flex; gap:10px; padding: 10px; border-top:1px solid #ebeff5; background:#fff;
+    }
+    .chat-input input {
+      flex:1; height: 44px; border:1px solid #e5e7eb; border-radius: 22px; padding: 0 14px; font: inherit; background:#fff;
+    }
+    .send-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: none; cursor: pointer; background:#55b7ff; color:#fff; font-size:18px;
+      display:flex; align-items:center; justify-content:center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="teacher-sidebar">
+    <div class="ts-brand">
+      <img class="ts-avatar" src="images/teacherinterface/teacherlogo.svg" alt="MindSafari Teacher" />
+      <p class="ts-title">Mindsafari</p>
+      <p class="ts-sub">For Teachers</p>
+    </div>
+
+    <div class="ts-switch">
+      <button class="ts-switch-btn" id="tsSwitchBtn">
+        <span id="tsClassLabel">Class</span>
+        <span class="ts-caret"></span>
+      </button>
+      <div class="ts-menu" id="tsMenu">
+        <a href="#" id="tsOnlyClass">—</a>
+      </div>
+    </div>
+
+    <nav class="ts-nav" id="tsNav">
+      <a class="ts-item" href="teacherEntryPage.html" data-page="dashboard">
+        <img src="images/teacherinterface/Dashboard.svg" alt="Dashboard"/> <span>Dashboard</span>
+      </a>
+      <!-- remove hard-coded 'active' so script can set it correctly -->
+      <a class="ts-item" href="teacherstudent.html" data-page="students">
+        <img src="images/teacherinterface/Students.svg" alt="Students"/> <span>Students</span>
+      </a>
+      <a class="ts-item" href="transcriber.html" data-page="transcriber">
+        <img src="images/teacherinterface/Transcriber.svg" alt="Transcriber"/> <span>Transcriber</span>
+      </a>
+      <a class="ts-item" href="index.html" id="tsLogout">
+        <img src="images/teacherinterface/Logout.svg" alt="Log out"/> <span>Log out</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="page-with-sidebar">
+    <div class="profile-banner"></div>
+
+    <section class="profile-header">
+      <div class="avatar">
+        <img id="studentAvatar" alt="Student profile">
+      </div>
+
+      <div class="id-block">
+        <h1 id="studentName">Student</h1>
+        <div class="meta">
+          <span id="studentDOB">DOB: —</span>
+          <span id="studentEnroll">Enrolled: —</span>
+          <span id="studentEmail">—</span>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="chip" id="moodChip">Latest mood: —</span>
+          <span class="chip" id="avgChip">Weekly avg: —</span>
+          <span class="chip" id="taskChip">Task completion: —</span>
+        </div>
+      </div>
+
+      <div class="action">
+        <button class="btn" id="openChatBtn">Message student</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- LEFT COLUMN -->
+      <div class="left">
+        <!-- Row 1, left -->
+        <div class="card">
+          <h3 class="section-title">Progress</h3>
+          <div class="progress-item">
+            <div class="progress-label"><span>Module 1: About Anger</span><strong id="m1pct">100%</strong></div>
+            <div class="bar"><span id="m1bar" style="width:0%"></span></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Module 2: What is Happiness?</span><strong id="m2pct">12%</strong></div>
+            <div class="bar"><span id="m2bar" style="width:0%"></span></div>
+          </div>
+        </div>
+
+        <!-- Row 2, left -->
+        <div class="card">
+          <h3 class="section-title">Teachers’ notes</h3>
+
+          <!-- Hard-coded notes (unchanged) -->
+          <div class="note">
+            <div class="badge">LA</div>
+            <div>
+              <strong>Leon Adams • Jan 21, 1:45pm</strong>
+              <p class="muted" style="margin:6px 0 0">Student was anxious leaving sports early. Mentioned fear of being judged by peers.</p>
+            </div>
+            <button class="del" aria-label="Delete">×</button>
+          </div>
+
+          <div class="note">
+            <div class="badge">MS</div>
+            <div>
+              <strong>Mary Smith • Feb 03, 9:10am</strong>
+              <p class="muted" style="margin:6px 0 0">Positive participation in class discussion. Responded well to reassurance strategies.</p>
+            </div>
+            <button class="del" aria-label="Delete">×</button>
+          </div>
+
+          <!-- User notes mount here -->
+          <div id="userNotes"></div>
+
+          <!-- Add note UI (minimal, matches existing style) -->
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <input id="newNoteText" type="text" placeholder="Add a note…" 
+                   style="flex:1; border:1px solid #dde6ef; border-radius:12px; padding:10px; font:inherit; background:#fff;">
+            <button class="btn" id="addNoteBtn">+ Add note</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUTTER (exactly 30px) -->
+      <div class="gutter" aria-hidden="true"></div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right">
+        <!-- Row 1, right -->
+        <div class="card risk">
+          <h3 class="section-title" style="margin-bottom:6px;">High Risk Alert</h3>
+          <p class="muted" id="riskText" style="margin:0">
+            Recent activity indicates elevated wellbeing risk (e.g., negative self-talk, low engagement).
+          </p>
+        </div>
+
+        <!-- Row 2, right -->
+        <div class="card">
+          <h3 class="section-title">Recent activity</h3>
+          <ul class="muted" style="margin:0; padding-left:18px;">
+            <li>Emotion tracking • 13 June</li>
+            <li>Journal entry • 11 June</li>
+            <li>Finished Module 1 • 03 June</li>
+            <li>Continued Module 1 • 28 May</li>
+          </ul>
+          <a href="#" class="muted" style="display:inline-block; margin-top:8px;">View all</a>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Guardian Contact</h3>
+          <p class="muted" id="guardian1"><strong>Jane Doe</strong> • Mother • 123456789 • janedoe@email.com</p>
+          <p class="muted" id="guardian2"><strong>Paul Doe</strong> • Father • 033486712 • pauld@hotmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== Chat Modal (kept) ============== -->
+  <div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+    <div class="chat-window" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+      <div class="chat-header">
+        <div class="small-avatar"><img id="chatAvatar" alt=""></div>
+        <div class="title">
+          <strong id="chatTitle">Student</strong>
+          <span id="chatSub">Mrs Johnson’s Class</span>
+        </div>
+        <button class="close-btn" id="closeChatBtn" aria-label="Close chat">✕</button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="day-divider">Today</div>
+
+        <div class="msg left">
+          Hi miss, can I submit my homework late?
+          <span class="timestamp">12:45pm</span>
+        </div>
+
+        <div class="msg right">
+          No worries, please submit by next Monday.
+          <span class="timestamp">2:12pm</span>
+        </div>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Type message…" autocomplete="off" />
+        <button class="send-btn" type="submit" title="Send">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Sidebar bits (same behavior as teacherEntryPage) ===== */
+    const rawName = (localStorage.getItem("teacherName") || "Teacher").trim();
+    const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "Teacher";
+    const classText = `${formattedName}'s class`;
+    document.getElementById("tsClassLabel").textContent = classText;
+    document.getElementById("tsOnlyClass").textContent = classText;
+
+    const tsSwitchBtn = document.getElementById("tsSwitchBtn");
+    const tsMenu = document.getElementById("tsMenu");
+    tsSwitchBtn.addEventListener("click", () => {
+      tsMenu.style.display = (tsMenu.style.display === "block") ? "none" : "block";
+    });
+    document.addEventListener("click", (e) => {
+      if (!tsSwitchBtn.contains(e.target) && !tsMenu.contains(e.target)) tsMenu.style.display = "none";
+    });
+
+    document.getElementById("tsLogout").addEventListener("click", ()=>{
+      localStorage.removeItem("teacherSessionID");
+      localStorage.removeItem("teacherName");
+      localStorage.removeItem("role");
+    });
+
+    // Auto-active highlight (remove hard-coded 'active' in HTML)
+    (function () {
+      const path = location.pathname.split("/").pop() || "teachertalkstudent.html";
+      document.querySelectorAll(".ts-item").forEach(a => {
+        const href = (a.getAttribute("href") || "").split("/").pop();
+        a.classList.toggle("active", href && href === path);
+        if ((a.getAttribute("href") || "#") === "#") {
+          a.addEventListener("click", (e)=> e.preventDefault());
+        }
+      });
+    })();
+
+    /* ===== Mock data (unchanged) ===== */
+    const names = ["—","Jared Richard","Lauren Hill","Joel Watts","Dominic Perez","Tahlia Lee"];
+    const emails = ["—","jared.richard@education.nsw.gov.au","lauren.hill@school.edu","joel.watts@school.edu","dominic.perez@school.edu","tahlia.lee@school.edu"];
+    const dobs   = ["—","13/06/2014","24/11/2014","03/04/2015","18/09/2014","07/02/2015"];
+    const enrols = ["—","09/02/2020","09/02/2020","09/02/2020","09/02/2020","09/02/2020"];
+    const moods  = ["—","🙂 Happy","😌 Calm","😕 Unsure","🙂 Happy","😟 Worried"];
+    const avgs   = ["—","3.8/5","3.2/5","2.9/5","4.1/5","3.0/5"];
+    const tasks  = ["—","82%","76%","69%","88%","71%"];
+    const m1     = ["—",100,95,60,100,72];
+    const m2     = ["—",12,40,22,65,30];
+
+    // Populate from ?student=N
+    const params = new URLSearchParams(window.location.search);
+    let n = parseInt(params.get("student") || "1", 10);
+    if (isNaN(n) || n < 1 || n > 5) n = 1;
+
+    const avatar = document.getElementById("studentAvatar");
+    avatar.src = `images/teacherinterface/students/studentprofile/studenthead${n}.svg`;
+    avatar.alt = `Student ${n} profile`;
+
+    document.getElementById("studentName").textContent = names[n];
+    document.getElementById("studentDOB").textContent = `DOB: ${dobs[n]}`;
+    document.getElementById("studentEnroll").textContent = `Enrolled: ${enrols[n]}`;
+    document.getElementById("studentEmail").textContent = emails[n];
+
+    document.getElementById("moodChip").textContent = `Latest mood: ${moods[n]}`;
+    document.getElementById("avgChip").textContent = `Weekly avg: ${avgs[n]}`;
+    document.getElementById("taskChip").textContent = `Task completion: ${tasks[n]}`;
+
+    document.getElementById("m1pct").textContent = `${m1[n]}%`;
+    document.getElementById("m2pct").textContent = `${m2[n]}%`;
+    requestAnimationFrame(()=>{
+      document.getElementById("m1bar").style.width = m1[n] + "%";
+      document.getElementById("m2bar").style.width = m2[n] + "%";
+    });
+
+    /* ===== Teachers' notes: add / delete user notes (saved locally) ===== */
+    const userNotesWrap = document.getElementById('userNotes');
+    const addNoteBtn = document.getElementById('addNoteBtn');
+    const newNoteText = document.getElementById('newNoteText');
+    const NOTES_KEY = (studentIndex)=> `teacherNotes:student:${studentIndex}`;
+
+    function renderUserNote(text, idx){
+      const div = document.createElement('div');
+      div.className = 'note user';
+      div.innerHTML = `
+        <div class="badge">ME</div>
+        <div>
+          <strong>You • ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</strong>
+          <p class="muted" style="margin:6px 0 0">${escapeHtml(text)}</p>
+        </div>
+        <button class="del" aria-label="Delete">×</button>
+      `;
+      div.querySelector('.del').addEventListener('click', ()=>{
+        const arr = loadUserNotes();
+        arr.splice(idx,1);
+        saveUserNotes(arr);
+        refreshUserNotes();
+      });
+      userNotesWrap.appendChild(div);
+    }
+    function loadUserNotes(){
+      try { return JSON.parse(localStorage.getItem(NOTES_KEY(n)) || '[]'); } catch { return []; }
+    }
+    function saveUserNotes(arr){
+      localStorage.setItem(NOTES_KEY(n), JSON.stringify(arr));
+    }
+    function refreshUserNotes(){
+      userNotesWrap.innerHTML = '';
+      const arr = loadUserNotes();
+      arr.forEach((t, i)=> renderUserNote(t, i));
+    }
+    addNoteBtn.addEventListener('click', ()=>{
+      const t = (newNoteText.value || '').trim();
+      if(!t) return;
+      const arr = loadUserNotes(); arr.push(t); saveUserNotes(arr);
+      newNoteText.value = '';
+      refreshUserNotes();
+    });
+    refreshUserNotes();
+
+    /* ===== Chat modal wiring (kept) + simple student auto-replies ===== */
+    const overlay   = document.getElementById('chatOverlay');
+    const openBtn   = document.getElementById('openChatBtn');
+    const closeBtn  = document.getElementById('closeChatBtn');
+    const chatBody  = document.getElementById('chatBody');
+    const chatForm  = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatTitle = document.getElementById('chatTitle');
+    const chatAvatar= document.getElementById('chatAvatar');
+
+    chatTitle.textContent = names[n];
+    chatAvatar.src = `images/teacherinterface/students/studentprofile/studenthead${n}.svg`;
+    chatAvatar.alt = `${names[n]} avatar`;
+
+    function openChat() { overlay.style.display = 'flex'; chatInput.focus(); }
+    function closeChat() { overlay.style.display = 'none'; }
+
+    openBtn && openBtn.addEventListener('click', openChat);
+    closeBtn.addEventListener('click', closeChat);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeChat(); });
+
+    const cannedReplies = [
+      "Okay, thank you!",
+      "I felt a bit stressed today.",
+      "Yes, I can do that.",
+      "I enjoyed the activity.",
+      "Could I get extra time?"
+    ];
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addChatBubble('right', text);
+      chatInput.value = '';
+      // simple automatic student response
+      setTimeout(()=>{
+        const reply = cannedReplies[Math.floor(Math.random()*cannedReplies.length)];
+        addChatBubble('left', reply);
+      }, 900);
+    });
+
+    function addChatBubble(side, text){
+      const bubble = document.createElement('div');
+      bubble.className = `msg ${side}`;
+      bubble.innerHTML = `${escapeHtml(text)}<span class="timestamp">${new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}</span>`;
+      chatBody.appendChild(bubble);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;" }[m])); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg width="702" height="783" viewBox="0 0 702 783" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_5013_4231)">
+<path d="M46 20C46 8.95431 54.9543 0 66 0H662C684.091 0 702 17.9086 702 40V743C702 765.091 684.091 783 662 783H66C54.9543 783 46 774.046 46 763V20Z" fill="white"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 161)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 207)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 253)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 299)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 529)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 575)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 621)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 667)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="658" transform="matrix(0 1 1 0 46 713)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="656" transform="matrix(0 1 1 0 46 759)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="653" transform="matrix(0 1 1 0 51 345)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="653" transform="matrix(0 1 1 0 51 391)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="653" transform="matrix(0 1 1 0 51 437)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect width="8" height="653" transform="matrix(0 1 1 0 51 483)" fill="#E0F9FE" fill-opacity="0.5"/>
+<rect x="153" width="8" height="783" fill="#EF5548"/>
+</g>
+<path d="M0 112C0 100.954 8.9543 92 20 92H69.6615C80.9833 92 90.1615 101.178 90.1615 112.5V112.5C90.1615 123.822 80.9833 133 69.6615 133H20C8.95433 133 0 124.046 0 113V112Z" fill="#525252"/>
+<path d="M0 228C0 216.954 8.9543 208 20 208H69.6615C80.9833 208 90.1615 217.178 90.1615 228.5V228.5C90.1615 239.822 80.9833 249 69.6615 249H20C8.95433 249 0 240.046 0 229V228Z" fill="#525252"/>
+<path d="M0 344C0 332.954 8.9543 324 20 324H69.6615C80.9833 324 90.1615 333.178 90.1615 344.5V344.5C90.1615 355.822 80.9833 365 69.6615 365H20C8.95433 365 0 356.046 0 345V344Z" fill="#525252"/>
+<path d="M0 460C0 448.954 8.9543 440 20 440H69.6615C80.9833 440 90.1615 449.178 90.1615 460.5V460.5C90.1615 471.822 80.9833 481 69.6615 481H20C8.95433 481 0 472.046 0 461V460Z" fill="#525252"/>
+<path d="M0 576C0 564.954 8.9543 556 20 556H69.6615C80.9833 556 90.1615 565.178 90.1615 576.5V576.5C90.1615 587.822 80.9833 597 69.6615 597H20C8.95433 597 0 588.046 0 577V576Z" fill="#525252"/>
+<path d="M0 692C0 680.954 8.9543 672 20 672H69.6615C80.9833 672 90.1615 681.178 90.1615 692.5V692.5C90.1615 703.822 80.9833 713 69.6615 713H20C8.95433 713 0 704.046 0 693V692Z" fill="#525252"/>
+<defs>
+<clipPath id="clip0_5013_4231">
+<path d="M46 20C46 8.95431 54.9543 0 66 0H662C684.091 0 702 17.9086 702 40V743C702 765.091 684.091 783 662 783H66C54.9543 783 46 774.046 46 763V20Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>

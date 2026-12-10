@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reflection Page</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet"/>
+
+  <!-- reflection_page.css -->
+  <link rel="stylesheet" href="css/reflection_page.css" />
+</head>
+<body>
+
+  <!-- SIDE MENU -->
+  <div class="side-menu-bg"></div>
+  <div class="side-menu-shadow"></div>
+  <div class="side-menu">
+    <!-- Logo -->
+    <img src="images/homescreen/momo_icon.svg" alt="Momo Logo" class="side-logo logo"/>
+    <p class="side-logo text">Mind Safari</p>
+    <!-- Buttons -->
+    <a class="menu-button" id="home-button" href="homescreen.html">
+      <img src="images/homescreen/home_icon.svg" class="icon" />
+    </a>
+    <a class="menu-button" id="moodtracking-button" href="lockscreen.html">
+      <img src="images/homescreen/moodtracking_icon.svg" class="icon" />
+    </a>
+    <a class="menu-button" id="journal-button" href="reflection_page.html">
+      <img src="images/homescreen/journal_icon.svg" class="icon" />
+    </a>
+    <a class="menu-button" id="courses-button" href="lockscreen.html">
+      <img src="images/homescreen/courses_icon.svg" class="icon" />
+    </a>
+    <a class="menu-button" id="logout-button" href="index.html">
+      <img src="images/homescreen/logout_icon.svg" class="icon" />
+    </a>
+  </div>
+
+  <!-- Cloud background -->
+  <div class="cloud-background"></div>
+
+  <!-- 3-column layout: Journal - Submit - Drawing -->
+  <div class="reflection-layout">
+    
+    <!-- LEFT: Journal -->
+    <div class="reflection-section">
+      <div class="journal-container">
+        <!-- Possibly a back button -->
+        <!-- <a href="homescreen.html" class="btn back-button">
+          <img src="images/reflection_page/back_button.png" alt="back" />
+        </a> -->
+
+        <!-- Journal extra buttons -->
+        <div class="journal-buttons">
+          <button class="btn past-entries-button" id="past-entries-button">
+            <img src="images/reflection_page/past_entries.png" alt="past entries" />
+          </button>
+          <button class="btn change-prompt-button">
+            <img id="change-prompt-button" src="images/reflection_page/change_prompt.png" alt="change prompt" />
+          </button>
+        </div>
+
+        <!-- Reflection content -->
+        <div class="prompt-of-the-day">
+          <div class="date-container" id="currentDate"></div>
+        </div>
+        <div class="reflection-text">
+          <div id="question-container" class="reflection-text"></div>
+        </div>
+        <div class="user-input">
+          <textarea id="userInput" class="reflection-answer" placeholder="I feel ..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: Submit Button -->
+    <div class="submit-column">
+      <button class="btn submit-button" id="submit-button">Submit</button>
+    </div>
+
+    <!-- RIGHT: Drawing -->
+    <div class="reflection-section">
+      <div class="drawing-container">
+        <img src="images/reflection_page/drawing.svg" alt="Note Background" class="note"/>
+        <canvas id="drawingCanvas"></canvas>
+        <img src="images/reflection_page/pencil.svg" alt="Pencil" class="pencil" id="pencil"/>
+        <div class="buttons">
+          <img src="images/reflection_page/reset.svg" alt="Reset" id="reset"/>
+          <img src="images/reflection_page/finish.svg" alt="Finish" id="finish"/>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Script for sound if needed -->
+  <script src="sound.js"></script>
+
+  <!-- Combined JS -->
+  <script>
+    const API_BASE_URL = "https://service-beta-mindsafari-549946783336.australia-southeast1.run.app"; // update if needed
+    const sessionID = localStorage.getItem("sessionID");
+    const username = localStorage.getItem("username");
+    
+    /***********************************************************
+     * 1) Pencil / Canvas Drawing
+     ************************************************************/
+    const canvas = document.getElementById("drawingCanvas");
+    const ctx = canvas.getContext("2d");
+    const note = document.querySelector(".note");
+    const pencil = document.getElementById("pencil");
+    const resetBtn = document.getElementById("reset");
+    const finishBtn = document.getElementById("finish");
+    const submitBtn = document.getElementById("submit-button");
+    const buttonsContainer = document.querySelector(".buttons");
+
+    // We'll store final base64 drawing here after Finish is clicked
+    let finalDrawing = null;
+
+    let canDraw = false;
+    let drawing = false;
+
+    // Hide reset & finish by default
+    buttonsContainer.style.display = "none";
+
+    // Pencil => can draw, hide pencil & submit, show reset & finish
+    pencil.addEventListener("click", () => {
+      canDraw = true;
+      pencil.style.display = "none";
+      buttonsContainer.style.display = "flex";
+      submitBtn.style.display = "none";
+      canvas.style.zIndex = 5; 
+    });
+
+    // Canvas Resizing
+    function resizeCanvas() {
+      canvas.width = note.clientWidth;
+      canvas.height = note.clientHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    // Drawing events
+    canvas.addEventListener("mousedown", (e) => {
+      if (!canDraw) return;
+      drawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+    canvas.addEventListener("mousemove", (e) => {
+      if (!drawing || !canDraw) return;
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    canvas.addEventListener("mouseup", () => {
+      drawing = false;
+    });
+
+    // Reset => erase image, re-show pencil & submit
+    resetBtn.addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canDraw = false;
+      drawing = false;
+      finalDrawing = null; // no final image
+      pencil.style.display = "block";
+      buttonsContainer.style.display = "none";
+      submitBtn.style.display = "block";
+      canvas.style.zIndex = 2;
+    });
+
+    // Finish => keep lines, disable drawing, show pencil & submit
+    finishBtn.addEventListener("click", () => {
+      canDraw = false; // stop drawing
+      drawing = false;
+      // Save final drawing as base64
+      finalDrawing = canvas.toDataURL("image/png");
+      console.log("Finish => drawing remains, finalDrawing captured.");
+      
+      pencil.style.display = "block";
+      buttonsContainer.style.display = "none";
+      submitBtn.style.display = "block";
+      canvas.style.zIndex = 5;
+    });
+
+    /***********************************************************
+     * 2) Reflection Logic
+     ************************************************************/
+    document.addEventListener("DOMContentLoaded", () => {
+      const questionContainer = document.getElementById("question-container");
+      // Load the daily question from localStorage or from your JSON
+      const storedQuestion = localStorage.getItem("reflectionQuestion");
+      if (storedQuestion) {
+        questionContainer.textContent = storedQuestion;
+      } else {
+        fetch("questions_daily.json")
+          .then((response) => {
+            if (!response.ok) throw new Error("Failed to load questions");
+            return response.json();
+          })
+          .then((data) => {
+            const firstQuestion = data.questions[0] || "How are you feeling today?";
+            questionContainer.textContent = firstQuestion;
+            localStorage.setItem("reflectionQuestion", firstQuestion);
+          })
+          .catch((err) => {
+            console.error("Error fetching daily questions:", err);
+            questionContainer.textContent = "Unable to load prompt of the day.";
+          });
+      }
+
+      // Past entries => reflection_page_past_entries.html
+      document.getElementById("past-entries-button").addEventListener("click", () => {
+        window.location.href = "reflection_page_past_entries.html";
+      });
+
+      // Change prompt => reflection_page_daily.html
+      document.getElementById("change-prompt-button").addEventListener("click", () => {
+        window.location.href = "reflection_page_daily.html";
+      });
+
+      // Submit => send text + finalDrawing if any
+      submitBtn.addEventListener("click", async () => {
+        const userAnswer = document.getElementById("userInput").value.trim();
+        if (!userAnswer) {
+          alert("Please write something before submitting!");
+          return;
+        }
+        console.log(`Reflection saved: ${userAnswer}`);
+
+        // Store latest answer & drawing for session-based viewing
+        localStorage.setItem("latestReflectionAnswer", userAnswer);
+        if (finalDrawing) {
+          localStorage.setItem("latestReflectionDrawing", finalDrawing);
+        } else {
+          localStorage.removeItem("latestReflectionDrawing");
+        }
+        
+        // Example: send text + finalDrawing to your server:
+        await saveEntry({ text: userAnswer, image: finalDrawing });
+        
+        document.getElementById("userInput").value = "";
+      });
+      async function saveEntry({ text, image }) {
+        const prompt = document.getElementById("question-container").textContent;
+        const entry = text;
+    
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const date = today; // Proper Date object
+    
+        try {
+            const response = await fetch(`${API_BASE_URL}/journal`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    sessionID,
+                    username,
+                    prompt,
+                    entry,
+                    date,
+                    image,
+                }),
+            });
+    
+            const data = await response.json();
+    
+            if (response.status === 200) {
+                location.href = "reflection_page_momo_talk.html";
+            } else if (response.status === 301) {
+                alert("You've already completed a journal entry today!");
+                location.reload();
+            } else {
+                alert("Error saving to database.");
+            }
+        } catch (err) {
+            console.error("Error uploading journal entry:", err);
+            alert("Failed to upload journal entry...");
+        }
+    }
+    
+    
+    });
+  </script>
+</body>
+</html>

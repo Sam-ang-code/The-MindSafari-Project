@@ -1,0 +1,182 @@
+/******************************************
+ * GLOBAL RESET & BODY
+ ******************************************/
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Dosis", sans-serif;
+    background-color: #81d4f6;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    align-items : center;
+    justify-content : center;
+}
+
+/* Cloud background */
+.cloud-background {
+    background-image: url("../images/reflection_page/clouds.png");
+    background-size: cover;
+    position: absolute;
+    top: 15px;
+    right: 0;
+    width: 1100px;
+    height: 100px;
+    z-index: 0;
+}
+
+#back-btn {
+    position : absolute;
+    left : 5%;
+    top : 5%;
+    z-index : 100;
+}
+
+#back-btn:hover {
+    cursor : pointer;
+}
+
+.page-layout {
+    /* background-color: rgb(160, 160, 160); */
+    position: absolute;
+    top: 0;
+
+    width: 93%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    left : 3%;
+  }
+
+.entry-container {
+    position: relative;
+    width: 500px;
+    min-height: 600px;
+    background: url("../images/reflection_page/blank-page.svg") no-repeat center center;
+    background-size: contain;
+    align-items: center;
+    justify-content: center;
+    top : 3%;
+
+    margin-right: 5%;
+
+    word-wrap : break-all;
+    overflow-wrap : break-word;
+}
+
+.entry-container .info {
+    display : flex;
+    display: inline-block;
+    position : relative;
+    width : 77%;
+    height : 40%;
+    /* height : 600px; */
+    left : 23%;
+    background : transparent;
+    /* opacity : 80%; */
+    /* transform : translateX(-50%); */
+
+    word-wrap : break-all;
+    /* overflow-wrap : break-word; */
+}
+
+.info .date {
+    position : absolute;
+
+    height : 5%;
+    width : 40%;
+
+    top : 18%;
+    left : 55%;
+
+
+    background : transparent;
+    align-items : center;
+    justify-content : right;
+
+
+}
+
+.info .prompt {
+    position : absolute;
+    background : transparent;
+    /* background : rgb(197, 197, 222); */
+    top : 24%;
+    width : 94%;
+    height : 5%;
+
+    left : 3%;
+    /* transform : translateX(-50%); */
+    align-items : center;
+
+    /* TEXT FORMAT */
+    font-size : 1.2em;
+    font-weight : bold;
+    color: #333;
+}
+
+.info .text {
+    position : absolute;
+    background : transparent;
+    width : 94%;
+    height : auto;
+    left : 3%;
+    top : 29%;
+    font-size : 18px;
+    line-height : 1.8;
+    color : #333;
+    
+
+}
+
+.drawing-container {
+    background: url("../images/reflection_page/drawing.svg") no-repeat center center;
+    background-size: contain;
+
+    width: 500px;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    
+    position: relative;
+    margin-left: 5%;
+    top : 3%;
+}
+
+.drawing-container .drawing {
+    position : relative;
+    z-index : 100;
+    background : transparent;
+    width : 90%;
+    height : auto;
+    /* top : 10%; */
+}
+
+/* HALF-SCREEN FORMATTING - only accounts for text on notepad ! */
+@media (max-width : 960px) {
+    .info.date {
+        top : 29%;
+        font-size : 13px;
+    }
+    .info.prompt {
+        top : 33%;
+        font-size : 13px;
+    }
+    .info.text {
+        top : 37.5%;
+        font-size : 13px;
+        line-height : 1.5;
+    }
+}
+
+img, svg {
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents long-press menus on touch devices */
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

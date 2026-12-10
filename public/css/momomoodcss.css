@@ -1,0 +1,431 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.background-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #e8fcfc;
+}
+
+#content {
+    position: relative;
+    text-align: center;
+    color: white;
+    font-family: 'Dosis', sans-serif;
+    font-size: 2rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Background Grid */
+.background-grid .background-image {
+    position: absolute;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.background-grid .background-image.trees {
+    top: -100px;
+    left: 0;
+    width: auto;
+    height: 120%;
+}
+
+.background-grid .background-image.bushes {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.bushes-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.ropes-left {
+    top: 5px;
+    left: 0;
+    width: 35%;
+}
+
+.background-grid .background-image.ropes-right {
+    top: 0px;
+    right: 0;
+    width: 35%;
+}
+
+.background-grid .background-image.leaves-bottom-right {
+    bottom: -2%;
+    right: -2%;
+    width: 25%;
+    filter: brightness(0.5);
+    opacity: 0.7;
+}
+
+.background-grid .background-image.leaves-bottom-left {
+    bottom: -2%;
+    left: -2%;
+    width: 25%;
+}
+
+.background-grid .background-image.leaves-top-right {
+    top: 4%;
+    right: 0;
+    width: 25%;
+}
+
+.background-grid .background-image.leaves-top-left {
+    top: 4%;
+    left: -2%;
+    width: 25%;
+}
+
+.background-grid .background-image.small-leaves {
+    top: -4%;
+    left: 4%;
+    width: 60%;
+    height: auto;
+}
+
+.background-grid .background-image.ground {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.background-grid .background-image.leaves-bottom-left,
+.background-grid .background-image.leaves-bottom-right,
+.background-grid .background-image.leaves-top-left,
+.background-grid .background-image.leaves-top-right,
+.background-grid .background-image.small-leaves {
+    animation: moveLeaves 10s infinite ease-in-out;
+    height: auto;
+    object-fit: contain;
+    position: absolute;
+}
+
+@keyframes moveLeaves {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(10px) translateY(-10px) rotate(5deg);
+    }
+    50% {
+        transform: translateX(-10px) translateY(10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateX(5px) translateY(-5px) rotate(3deg); 
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+}
+
+#fixed-logo {
+    position: fixed; /* Keeps the logo fixed on the screen */
+    left: 18%; /* Adjust based on x position relative to 1440px width */
+    top: 35%; /* Adjust based on y position relative to 1024px height */
+
+    z-index: 10; /* Ensure it appears above other elements */
+    height: auto;
+    width: 20%;
+    object-fit: contain; /* Ensure image fits within these dimensions */
+}
+
+#mood-image {
+    position: absolute;
+    top: 40%; /* Center vertically */
+    left: 63%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust position to center */
+    max-width: 45%; /* Adjust size as needed */
+    max-height: 40%; /* Prevent overflow */
+    z-index: 5; /* Ensure it appears above other elements */
+    pointer-events: none; /* Optional: Prevent interaction */
+}
+
+#change-image-button {
+    position: absolute;
+    bottom: 25%; /* Position near the bottom of the page */
+    left: 50%;    /* Center horizontally */
+    transform: translateX(-50%); /* Offset by 50% for centering */
+    background-color: rgb(24,180,244); /* Blue background */
+    color: white; /* White text */
+    border: none; /* Remove border */
+    border-radius: 15px; /* Rounded corners */
+    padding: 10px 25px; /* Button size */
+    font-size: 35px; /* Text size */
+    cursor: pointer; /* Pointer cursor on hover */
+    z-index: 10; /* Ensure it's above other elements */
+    font-family: 'Dosis', sans-serif;
+    font-weight: bold;
+}
+
+#change-image-button:hover {
+    background-color: darkblue; /* Darker blue on hover */
+}
+
+#second-button {
+    position: absolute;
+    bottom: 25%; /* Position near the bottom of the page */
+    left: 50%;    /* Center horizontally */
+    transform: translateX(-50%); /* Offset by 50% for centering */
+    background-color: rgb(24,180,244); /* Blue background */
+    color: white; /* White text */
+    border: none; /* Remove border */
+    border-radius: 15px; /* Rounded corners */
+    padding: 10px 25px; /* Button size */
+    font-size: 35px; /* Text size */
+    cursor: pointer; /* Pointer cursor on hover */
+    z-index: 10; /* Ensure it's above other elements */
+    font-family: 'Dosis', sans-serif;
+    font-weight: bold;
+}
+
+#second-button:hover {
+    background-color: darkblue; /* Darker blue on hover */
+}
+
+/* Ryan (Character) Image */
+#character-image {
+    position: absolute;
+    top: 50%; /* Adjust to position below the bubble */
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 17%;
+    height: auto;
+    z-index: 5;
+}
+
+/* Submit Button */
+#submit-description {
+    position: absolute;
+    bottom: -35%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007BFF; /* Blue background */
+    color: white; /* White text */
+    font-weight: bold;
+    font-family: 'Dosis', sans-serif;
+    border: none;
+    padding: 10px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+#submit-description:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Bubble Container */
+#bubble-container {
+    position: absolute;
+    top: 50%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+    text-align: center;
+    z-index: 10;
+    display: none; /* Initially hidden */
+}
+
+#bubble-image {
+    width: 100%;
+    height: auto;
+    z-index: 10;
+}
+
+/* Textarea inside Bubble */
+
+#bubble-container textarea {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 80%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    font-family: 'Dosis', sans-serif;
+    color: gray;
+    resize: none;
+    text-align: left;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 11;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Placeholder styling */
+#bubble-container textarea::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Wrapper to crop the iframe */
+#iframe-container {
+    position: absolute; /* Keep it fixed in place */
+    top: 20%; /* Adjust the position as needed */
+    left: 20%; /* Adjust the position as needed */
+    width: 10%; /* Define the cropped width */
+    height: 10%; /* Define the cropped height */
+    overflow: hidden; /* Hide content outside this area */
+    z-index: 1000; /* Ensure it's above other elements */
+    pointer-events: none; /* Allow clicks to pass through */
+}
+
+/* iFrame styling */
+#iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%; /* Adjust the size to fit the wrapper */
+    height: 100%; /* Adjust the size to fit the wrapper */
+    pointer-events: auto; /* Make the iframe content inside the crop interactable */
+}
+
+/*** BUTTONS ***/
+#homescreen-btn {
+    border-color: rgb(0, 0, 0);
+    border-width : 4px ;
+    border-radius : 20px ; 
+    background-color : #ffffff ; 
+    color : rgb(0, 0, 0) ;
+    padding-left : 25px ; 
+    padding-right : 25px;
+    padding-top : 15px;
+    padding-bottom : 15px;
+
+    font-size : 25px;
+    font-weight : 700 ; 
+    font-family : 'Dosis', sans-serif;
+
+    position : absolute;
+    left : 40%;
+    top : 65%;
+    z-index : 1001;
+}
+
+#learn-more {
+    border : 0;
+    border-radius : 20px ; 
+    background-color :#13B0F4 ; 
+    color : rgb(255, 255, 255) ;
+    padding-left : 25px ; 
+    padding-right : 25px;
+    padding-top : 15px;
+    padding-bottom : 15px;
+
+    font-size : 25px;
+    font-weight : 700 ; 
+    font-family : 'Dosis', sans-serif;
+
+    position : absolute;
+    left : 58%;
+    top : 65%;
+    z-index : 1001;
+}
+
+.btn:hover { 
+    cursor: pointer;
+    filter : brightness(1.2);
+}
+
+#fixed-logo, #mood-image, #second-button, #character-image, #bubble-container, #iframe-container, #submit-description {
+    transition: width 0.5s ease, height 0.5s ease, top 0.5s ease;
+}
+
+@media (max-width: 1024px) {
+    #fixed-logo {
+        width: 20%;
+        left: 10%;
+        top: 35%;
+    }
+
+    #character-image {
+        width: 15%;
+    }
+
+    #bubble-container {
+        width: 40%;
+    }
+
+    #iframe-container {
+        width: 15%;
+        height: 15%;
+    }
+}
+
+@media (max-width: 600px) {
+    body, html {
+        font-size: 14px;
+    }
+
+    #fixed-logo {
+        width: 20%;
+        left: 5%;
+        top: 35%;
+    }
+
+    #mood-image {
+        max-width: 60%;
+        max-height: 60%;
+    }
+
+    #character-image {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 22%;
+    }
+
+    #bubble-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50%;
+    }
+
+    #iframe-container {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20%;
+        height: 20%;
+    }
+
+    #submit-description {
+        position: absolute;
+        bottom: -50%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+img, svg {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents long-press menus on touch devices */
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

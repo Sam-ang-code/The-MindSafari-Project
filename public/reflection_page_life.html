@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reflection_page_index.css">
+    <title> Reflection Page </title>
+</head>
+<body>
+    <div class="cloud-background"></div>
+    <div class="top-nav">
+        <a href="reflection_page.html" class="btn back-button">
+            <img src="images/reflection_page/back_button.png" alt="back">
+        </a>
+    </div>
+    <div class="content">
+        <div class="note-container">
+            <div class="note-background"></div>
+            <div class="reflection-content">
+                <h1>Life Reflections</h1>
+                <div id="card-container" class="card-container"></div>
+            </div>
+            <div class="index-life">
+                <div class="Daily">
+                    <a href="reflection_page_daily.html">
+                        <img src="images/reflection_page_index/daily_unclicked.png" alt="life">
+                    </a>
+                </div>
+                <div class="Emotion">
+                    <a href="reflection_page_emotion.html">
+                        <img src="images/reflection_page_index/emotion_unclicked.png" alt="emotion">
+                    </a>
+                </div>
+                <div class="Life">
+                    <img src="images/reflection_page_index/life_clicked.png" alt="life">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src = "sound.js"></script>
+    <script>
+        const cardContainer = document.getElementById('card-container');
+        fetch('questions_life.json')
+            .then(response => response.json())
+            .then(data => {
+                data.questions.forEach(question => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = question;
+
+                    const button = document.createElement('button');
+                    button.className = 'open-entry-btn';
+                    button.textContent = 'Open Entry';
+                    button.setAttribute('data-question', question);
+
+                    button.addEventListener('click', function () {
+                        localStorage.setItem('reflectionQuestion', question);
+                        window.location.href = "reflection_page.html";
+                    });
+
+                    card.appendChild(paragraph);
+                    card.appendChild(button);
+                    cardContainer.appendChild(card);
+                });
+            })
+            .catch(error => {
+                console.error('Error loading questions:', error);
+            });
+    </script>
+
+</body>
+</html>

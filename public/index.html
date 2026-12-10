@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script type="text/javascript">
+  window._mfq = window._mfq || [];
+  (function() {
+    var mf = document.createElement("script");
+    mf.type = "text/javascript"; 
+    mf.defer = true;
+    mf.src = "https://cdn.mouseflow.com/projects/d824fc48-2c1b-40ae-b52c-2a0883143caf.js";
+    document.head.appendChild(mf);
+  })();
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mind Safari</title>
+  <link rel="stylesheet" href="css/Login_Style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Background Clouds -->
+  <img src="images/welcome_back/cloud_1.svg" alt="Cloud1" id="Cloud1" class="cloud">
+  <img src="images/welcome_back/cloud_1.svg" alt="Cloud2" id="Cloud2" class="cloud">
+  <img src="images/welcome_back/cloud_2.svg" alt="Cloud3" id="Cloud3" class="cloud">
+
+  <!-- Ellipse and Ground -->
+  <div id="Ellipse"></div>
+  <img src="images/welcome_back/ground_ellipse.svg" alt="Ground" id="Ground">
+
+  <!-- Logo and Title -->
+  <img src="images/index_login/logo.svg" alt="Logo" id="Logo">
+  <img src="images/index_login/Mindsafari-text.svg" alt="TextImage" id="TextImage">
+
+  <!-- Decorations -->
+  <img src="images/index_login/bush.svg" alt="Bush" id="bush">
+  <img src="images/index_login/treeright.svg" alt="TreeRight" id="treeright">
+  <img src="images/index_login/house.svg" alt="House" id="house">
+  <img src="images/index_login/mountainsleft.svg" alt="MountainsLeft" id="mountainleft">
+  <img src="images/index_login/mountainsright.svg" alt="MountainsRight" id="mountainsright">
+
+  <!-- Student Login Button -->
+  <div class="button-container single-button">
+    <button id="StudentLoginButton">Student Login</button>
+    <button id="TeacherLoginButton">Teacher Login</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    document.getElementById("StudentLoginButton").onclick = function () {
+      location.href = "Login_studentpage.html";
+    };
+    document.getElementById("TeacherLoginButton").onclick = function () {
+      location.href = "Login_teacherpage.html";
+    };
+  </script>
+</body>
+</html>
+
+

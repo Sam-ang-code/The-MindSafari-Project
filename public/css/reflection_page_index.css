@@ -1,0 +1,455 @@
+body {
+    font-family: 'Dosis', sans-serif;
+    background-color: #81D4F6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/******************************************
+* SIDEBAR / CLOUD BACKGROUND
+******************************************/
+.side-menu-bg {
+position: absolute;
+top: 0;
+left: 0;
+width: 7%;
+height: 100vh;
+background-color: #fff;
+z-index: 10;
+border-top-right-radius: 20px;
+border-bottom-right-radius: 20px;
+transition: transform 0.3s ease;
+}
+.side-menu-shadow {
+position: absolute;
+top: 0;
+left: 0;
+width: 7%;
+height: 100vh;
+background-color: #fff;
+z-index: 11;
+border-top-right-radius: 20px;
+border-bottom-right-radius: 20px;
+box-shadow: 15px 0px 15px -5px #00000040;
+transition: transform 0.3s ease;
+}
+.side-menu {
+position: absolute;
+top: 0;
+left: 0;
+width: 7%;
+height: 100vh;
+background-color: #fff;
+z-index: 12;
+border-top-right-radius: 20px;
+border-bottom-right-radius: 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+overflow: hidden;
+transition: transform 0.3s ease;
+}
+.side-menu.hidden,
+.side-menu-bg.hidden,
+.side-menu-shadow.hidden {
+transform: translateX(-90%);
+pointer-events: none;
+}
+.side-logo {
+position: absolute;
+text-align: center;
+z-index: 13;
+}
+.side-logo.logo {
+top: 4%;
+width: 50%;
+}
+.side-logo.text {
+top: 10%;
+font-weight: 700;
+}
+.menu-button {
+position: absolute;
+display: flex;
+z-index: 14;
+cursor: pointer;
+}
+.menu-button .icon {
+position: absolute;
+width: auto;
+height: auto;
+transform: translateX(-50%);
+z-index: 6;
+}
+.menu-button .icon:hover {
+filter: grayscale();
+}
+/* Example button positions */
+#home-button {
+top: 20%;
+}
+#moodtracking-button {
+top: 32%;
+}
+#journal-button {
+top: 44%;
+}
+#courses-button {
+top: 56%;
+}
+#logout-button {
+bottom: 8%;
+}
+  
+
+.cloud-background {
+    background-image: url('../images/reflection_page/clouds.png');
+    background-size: cover;
+    position: absolute;
+    top: 15px;
+    right: 0;
+    width: 1100px;
+    height: 100px;
+    z-index: -1;
+}
+
+.top-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 2;
+}
+
+.top-nav .back-button {
+    position: absolute;
+    top: 15px;
+    left: 10%;
+    width: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-nav .btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.top-nav img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+}
+
+.note-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.note-background {
+    background: url('../images/reflection_page/note_bg.png') no-repeat center center;
+    background-size: contain;
+    width: 800px;
+    height: 700px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    z-index: 0;
+}
+
+.index-life {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    margin-left: 25px;
+}
+
+.index-life div {
+    margin: 10px 0;
+}
+
+.index-life img {
+    max-width: 50px;
+    max-height: 90px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.index-life img:hover {
+    transform: scale(1.05);
+}
+
+.index-emotion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    margin-left: 45px;
+    margin-left: 25px;
+}
+
+.index-emotion div {
+    margin: 10px 0;
+}
+
+.index-emotion img {
+    max-width: 50px;
+    max-height: 90px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.index-emotion img:hover {
+    transform: scale(1.05);
+}
+
+.index-daily {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    margin-left: 25px;
+}
+
+.index-daily div {
+    margin: 10px 0;
+}
+
+.index-daily img {
+    max-width: 50px;
+    max-height: 90px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.index-daily img:hover {
+    transform: scale(1.05);
+}
+
+.reflection-content {
+    z-index: 1;
+    position: relative;
+    text-align: left;
+    margin-left: 200px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.reflection-content h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.card-container {
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 10px 60px;
+    width: 470px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-right: 80px;
+}
+
+.card p {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.open-entry-btn {
+    font-family: 'Dosis', sans-serif;
+    font-weight: bold;
+    align-self: flex-end;
+    background-color: #13B0F4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 10px;
+    margin-left: auto;
+    transition: background-color 0.3s ease;
+}
+
+.open-entry-btn:hover {
+    background-color: #1FCAF9;
+}
+
+img, svg {
+
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none; /* Prevents long-press menus on touch devices */
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.side-menu-bg, .side-menu-shadow, .side-menu,  .side-logo.logo,
+.menu-button, .cloud-background, .note-background,
+.reflection-content, .card, .open-entry-btn,
+.index-life img, .index-emotion img, .index-daily img{
+    transition: width 0.5s ease, height 0.5s ease, top 0.5s ease;
+}
+
+@media screen and (max-width: 1280px) and (max-height: 832px) {
+    .side-menu-bg, .side-menu-shadow, .side-menu {
+        width: 10%;
+    }
+
+    .side-logo.logo {
+        top: 5%;
+        width: 40%;
+    }
+
+    .menu-button {
+        transform: scale(0.9);
+    }
+
+    .cloud-background {
+        width: 900px;
+        height: 90px;
+    }
+
+    .note-background {
+        width: 700px;
+        height: 500px;
+    }
+
+    .reflection-content {
+        margin-left: 170px;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        width: 370px;
+        padding: 8px 50px;
+    }
+
+    .open-entry-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .index-life img,
+    .index-emotion img,
+    .index-daily img {
+        max-width: 45px;
+        max-height: 80px;
+    }
+
+    .index-life,
+    .index-emotion,
+    .index-daily {
+        margin-left: 15px;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .side-menu-bg, .side-menu-shadow, .side-menu {
+        width: 10%;
+    }
+
+    .side-logo.logo {
+        top: 5%;
+        width: 40%;
+    }
+
+    .menu-button {
+        transform: scale(0.9);
+    }
+
+    .cloud-background {
+        width: 900px;
+        height: 90px;
+    }
+
+    .note-background {
+        width: 600px;
+        height: 500px;
+    }
+
+    .reflection-content {
+        margin-left: 170px;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        width: 345px;
+        padding: 8px 50px;
+    }
+
+    .open-entry-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .index-life img,
+    .index-emotion img,
+    .index-daily img {
+        max-width: 45px;
+        max-height: 80px;
+    }
+
+    .index-life,
+    .index-emotion,
+    .index-daily {
+        margin-left: 15px;
+    }
+}

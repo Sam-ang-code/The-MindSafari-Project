@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Mind Safari || Locked! </title>
+    <link rel = "stylesheet" href = "css/lockscreen.css">
+</head>
+<body>
+
+    <div class = "background-grid">
+        <!-- Gradient -->
+        <img src = "images/lockscreen/gradient.svg" id = "Gradient"> 
+
+        <!-- Clouds -->
+        <!-- NOTES FOR SELF : class helps aggregate similar items, alt = specific item? -->
+        <img src = "images/lockscreen/clouds_1.svg" alt = "Cloud1" id = "Cloud1" class="cloud">
+        <img src = "images/lockscreen/clouds_2.svg" alt = "Cloud2" id = "Cloud2" class="cloud">
+        <img src = "images/lockscreen/clouds_3.svg" alt = "Cloud3" id = "Cloud3" class="cloud">
+
+
+        <!-- Ground -->
+        <img src = "images/lockscreen/ground.svg" alt = "Ground" id="Ground">
+        
+        <img src = "images/lockscreen/lock_text.svg" id = "lock-text">
+
+        <button id = "back-button">
+            <img src = "images/lockscreen/back_btn.svg" id = "btn-img">
+        </button>
+    </div>
+
+    <script>
+        document.getElementById("back-button").addEventListener('click', () => {
+            window.location.href = "homescreen.html";
+        });
+    </script>
+
+
+    
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- change title of html to match this once it is settled ; Feelings Forest (temp) -->
+    <title> Mind Safari || Feelings Forest </title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/homescreen.css"/>
+    
+</head>
+
+<body>
+    <!-------------------- BACKGROUND -------------------->
+    <div class = "background-grid">
+        <!-- Gradient -->
+        <img src = "images/lockscreen/gradient.svg" id = "Gradient"> 
+
+        <!-- Clouds -->
+        <!-- NOTES FOR SELF : class helps aggregate similar items, alt = specific item? -->
+        <img src = "images/homescreen/clouds_1.svg" alt = "Cloud1" id = "Cloud1" class="cloud">
+        <img src = "images/homescreen/clouds_2.svg" alt = "Cloud2" id = "Cloud2" class="cloud">
+
+        <!-- Ground -->
+        <img src = "images/homescreen/homescreen_ground.svg" alt = "Ground" id="Ground">
+    </div>
+
+    <!-------------------- SIDE MENU -------------------->
+    <div class = "side-menu-bg"> </div>
+    <div class = "side-menu">
+        
+        <img src = "images/homescreen/momo_icon.svg" class="side-logo logo">
+        <p class="side-logo text"> Mind Safari </p>
+
+        <a class="menu-button" id = "home-button">
+            <img src = "images/homescreen/home_icon.svg" class="menu-button icon">
+        </a>
+
+        <a class="menu-button" href = "./lockscreen.html" id = "moodtracking-button">
+            <img src = "images/homescreen/moodtracking_icon.svg" class="menu-button icon">
+        </a>
+
+        <a class="menu-button" href = "./reflection_page.html" id = "journal-button">
+            <img src = "images/homescreen/journal_icon.svg" class="menu-button icon">
+        </a>
+
+        <a class="menu-button" href = "./questionPage.html" id = "courses-button">
+            <img src = "images/homescreen/courses_icon.svg" class="menu-button icon">
+        </a>
+
+        <a class="menu-button" href = "./index.html" id = "logout-button">
+            <img src = "images/homescreen/logout_icon.svg" class="menu-button icon">
+        </a>
+        
+    </div>
+    <div class = side-menu-shadow> </div>
+
+    <!-------------------- ANNOUNCEMENTS -------------------->
+    <!-- find a better way to connect the header-->
+
+    <h3 id = "announcement-header">
+        📣 Announcements :
+    </h3>
+    
+    <div class="announcement-box" id="announcement-container">
+        <!-- Announcements will be dynamically loaded here -->
+    </div>
+
+
+    
+
+    <!-------------------- EXPLORER'S HUT -------------------->
+    <!-- also general note : consider making smoke animated upon hover for more interactive elems -->
+    <img src = "images/homescreen/explorers_hut.svg" title = "Enter the Explorer's Hut!" id = "explorers-hut">
+
+
+    <!-------------------- DAILY CLOUD / MOOD -------------------->
+    <div class = "daily-container">
+
+        <img src = "images/homescreen/daily_cloud.svg" id = "daily-cloud">
+        
+        <div class="points" id = "daily-cloud-pts">
+            <img src = "images/homescreen/pts_icon.svg" class="points icon">
+            <p class="points total" id = "total-pts"> 0 </p>
+        </div>
+
+        <h2 id = "cloud-header"> Today you are feeling... </h2>
+
+        <div class = "daily-mood">
+            <img src = "images/mood/neutral.svg" class="daily-mood icon" id = "daily-mood-icon">
+            <h1 class="daily-mood text" id = "daily-mood-text"> Neutral </h1>
+        </div>
+
+        <!-- <a class="cloud-btn" id = "learn-more" href = "./lockscreen.html">
+            <img src = "images/homescreen/learn_more_btn.svg">
+        </a> -->
+
+        <img src = "images/homescreen/learn_more_btn.svg" class = "cloud-btn", id = "learn-more">
+
+        <img src = "images/homescreen/change_mood_btn.svg" class = "cloud-btn", id = "change-mood">
+        <!-- <a class="cloud-btn" id = "change-mood" href = "./kid_interface.html">
+            <img src = "images/homescreen/change_mood_btn.svg">
+        </a> -->
+    
+    </div>
+
+
+    <!-------------------- DAILY TASKS -------------------->
+    <!-- double check how point system / tasks will work i.e. do students
+         tick them off themselves or is it automatic from our system 
+         (prevents people from ticking without having completed a task)-->
+
+    <h3 id = "task-heading">
+        📋 Your Tasks
+    </h3>
+
+    <div class="task-container" id="task-container">
+
+        <!-- Tasks generated here -->
+    </div>
+
+    <script src = "homescreen.js"> </script>
+    <script src = "sound.js"> </script>
+
+    
+</body>
+</html>

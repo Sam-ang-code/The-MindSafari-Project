@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main_Login</title>
+    <link rel="stylesheet" href="css/Studententrypagecss.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap"
+        rel="stylesheet"
+    />
+    
+</head>
+<body>
+    <!-- Clouds -->
+  
+    <img src="images/welcome_back/cloud_1.svg" alt="Cloud1" id="Cloud1" class="cloud">
+    <img src="images/welcome_back/cloud_1.svg" alt ="Cloud2" id="Cloud2" class="cloud">
+    <img src="images/welcome_back/cloud_2.svg" alt="Cloud3" id="Cloud3" class="cloud">
+
+
+    <!-- Ellipse -->
+    <div id="Ellipse"></div>
+
+    <!-- Ground -->
+    <img src="images/welcome_back/ground_ellipse.svg" alt="Ground" id="Ground">
+
+
+    <!-- TREES LEFT -->
+    <img src = "images/welcome_back/l_tree_1.svg" id = "L_Tree_Front" class = "tree">
+    <img src = "images/welcome_back/l_tree_2.svg" id = "L_Tree_Back" class = "tree">
+    <img src = "images/welcome_back/l_tree_shadow.svg" id = "L_Tree_Shadow">
+    
+    <!-- TREES RIGHT -->
+    <img src = "images/welcome_back/r_tree_1.svg" id = "R_Tree_Front" class="tree">
+    <img src = "images/welcome_back/r_tree_2.svg" id = "R_Tree_Back" class="tree">
+    <img src = "images/welcome_back/bush_1.svg" id = "R_Bush_1">
+    <img src = "images/welcome_back/bush_2.svg" id = "R_Bush_2">
+
+    <!-- debugging size -->
+    <div id="debug-info"></div>
+
+    <!-- LOGO + TEXT -->
+    <!-- <img src="images/MDtext.png" alt="MD Text" id="MDText"> -->
+    <img src = "images/logo.svg" id = "Logo">
+
+    <!-- Center Image (resizeable) -->
+    <!-- <img src="images/welcomeback.png" alt="Center Image" id="welcomeback"> -->
+
+    <h1 id = "Welcome_Header" class = "Text_Elem">
+        Welcome Back, [NAME]!
+    </h1>
+
+    <h3 id = "Welcome_Subtitle" class = "Text_Elem">
+        Ready to tell Momo how you're feeling?
+    </h3>
+
+    
+    
+    <!-- Blue Button Transitioning to Kid_Interface -->
+    <a href="kid_interface.html">
+        <button id="letsGoButton" class="menu-button">Let's Go!</button>
+    </a>
+
+    <script src = "sound.js"></script>
+
+    <!-- SCRIPT FOR GETTING USERNAME : relatively simple so just embedded in html
+         for now, but consider moving later on. -->
+         <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const WelcomeText = document.getElementById("Welcome_Header");
+                const username = localStorage.getItem("username");
+        
+                if (username) {
+                    const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
+                    WelcomeText.textContent = `Welcome Back, ${formattedName}!`;
+                } else {
+                    WelcomeText.textContent = `Welcome Back!`;
+                }
+            });
+        </script>
+        
+    
+
+</body>
+</html>

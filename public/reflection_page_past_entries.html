@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mind Safari || Past Entry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/individual_entry.css" />
+</head>
+<body>
+
+  <div class="cloud-background"></div>
+  <img src="images/reflection_page/back_button.png" id="back-btn" />
+
+  <!-- Page Layout -->
+  <div class="page-layout">
+    <div class="entry-container">
+      <div class="entry-container info">
+        <div class="info date" id="entry-date"></div>
+        <div class="info prompt" id="entry-prompt"></div>
+        <div class="info text" id="entry-text"></div>
+      </div>
+    </div>
+
+    <div class="drawing-container">
+      <img class="drawing-container drawing" id="drawing" style="display: none;" />
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const prompt = localStorage.getItem("reflectionQuestion");
+      const answer = localStorage.getItem("latestReflectionAnswer");
+      const drawing = localStorage.getItem("latestReflectionDrawing");
+
+      const today = new Date().toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric' });
+
+      document.getElementById("entry-date").textContent = today || "Today";
+      document.getElementById("entry-prompt").textContent = prompt || "No prompt found.";
+      document.getElementById("entry-text").textContent = answer || "No journal entry found.";
+
+      if (drawing) {
+        const img = document.getElementById("drawing");
+        img.src = drawing;
+        img.style.display = "block";
+      }
+
+      // Back button functionality
+      document.getElementById("back-btn").addEventListener("click", () => {
+        window.location.href = "reflection_page.html";
+      });
+    });
+  </script>
+
+</body>
+</html>

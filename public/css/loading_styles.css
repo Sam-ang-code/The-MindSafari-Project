@@ -1,0 +1,111 @@
+/* Font Styling */
+.dosis-type {
+  font-family: "Dosis", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Bouncing Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(10px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Body Styling */
+body {
+  background-color: #81d4f6; /* Light Blue Background */
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Dosis', sans-serif;
+}
+
+/* Ellipse Styling */
+#Ellipse {
+  position: absolute;
+  width: 50%; /* Adjust the size of the ellipse */
+  top: 42.87%; /* Y-position */
+  left: -28.61%; /* X-position */
+  opacity: 0.5; /* Fading effect */
+  background-image: url('images/Ellipse.png'); /* Ellipse image */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  z-index: 0; /* Ensure it's behind all other elements */
+}
+
+/* Clouds Styling */
+.cloud {
+  position: absolute;
+  z-index: 1;
+}
+
+#Cloud1 {
+  width: 40%;  /* Adjust the size dynamically */
+  top: -5.18%; /* Y-position */
+  left: 61.11%; /* X-position */
+}
+
+#Cloud2 {
+  width: 40%;  /* Adjust the size dynamically */
+  top: 10.16%; /* Y-position */
+  left: -6.25%; /* X-position */
+}
+
+#Cloud3 {
+  width: 25%;  /* Adjust the size dynamically */
+  top: 25.29%; /* Y-position */
+  left: 52.08%; /* X-position */
+}
+
+/* Ground Styling */
+#Ground {
+  position: absolute;
+  width: 100vw; /* Full width of the viewport */
+  height: auto;
+  top: 40.26%; /* Same Y-position as login page */
+  left: 0; /* Start from the left edge */
+  z-index: 1; /* Ground in front of the ellipse but behind other elements */
+}
+
+/* Loading Text Styling */
+.loading-text {
+  margin-bottom: 20px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 35px;
+  color: #4a5256; /* Dark gray text */
+  z-index: 2; /* Ensure it stays above the clouds and ground */
+}
+
+/* Dot Styling */
+.dot {
+  height: 20px;
+  width: 20px;
+  background-color: #e8dc74;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 5px;
+  animation: bounce 1.4s ease infinite;
+  transform: translateY(10px);
+  z-index: 2; /* Ensure it stays above the clouds and ground */
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.3s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.1s;
+}

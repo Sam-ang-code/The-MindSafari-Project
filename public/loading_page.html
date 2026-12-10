@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet">
+
+  <title>Loading...</title>
+
+  <!-- Link to External CSS -->
+  <link rel="stylesheet" href="css/loading_styles.css">
+</head>
+<body>
+
+  <!-- Ellipse Background -->
+  <div id="Ellipse"></div>
+
+  <!-- Clouds -->
+  <img src="images/Cloud1.png" alt="Cloud1" id="Cloud1" class="cloud">
+  <img src="images/Cloud2.png" alt="Cloud2" id="Cloud2" class="cloud">
+  <img src="images/Cloud3.png" alt="Cloud3" id="Cloud3" class="cloud">
+
+  <!-- Ground Background -->
+  <img src="images/ground.png" alt="Ground" id="Ground">
+
+  <!-- Loading Text -->
+  <div class="loading-text">On our way to the Zoo!</div>
+
+  <!-- Bouncing Dots -->
+  <div>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <script>
+    // Redirect to Calendar_page.html after 5 seconds
+    setTimeout(function() {
+      window.location.href = 'Calendar_page.html';
+    }, 5000);
+  </script>
+
+</body>
+</html>

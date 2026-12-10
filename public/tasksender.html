@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task</title>
+    <!-- Include Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap"
+        rel="stylesheet"
+    >
+    <style>
+        body {
+            font-family: 'Dosis', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .task-form-container {
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px 30px;
+            width: 400px;
+        }
+
+        .task-form-container h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .submit-btn {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .message.success {
+            color: green;
+        }
+
+        .message.error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="task-form-container">
+        <h1>Create Task for All Users</h1>
+        <form id="taskForm">
+            <div class="form-group">
+                <label for="taskName">Task Name:</label>
+                <input type="text" id="taskName" name="name" placeholder="Enter task name" required>
+            </div>
+            <div class="form-group">
+                <label for="taskDetails">Task Details:</label>
+                <textarea id="taskDetails" name="details" placeholder="Enter task details" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="taskPoints">Points:</label>
+                <input type="number" id="taskPoints" name="points" placeholder="Enter task points" required min="1">
+            </div>
+            <button type="submit" class="submit-btn">Create Task</button>
+            <div class="message" id="message"></div>
+        </form>
+    </div>
+
+    <script>
+        const taskForm = document.getElementById('taskForm');
+        const messageDiv = document.getElementById('message');
+
+        taskForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Prevent form submission from refreshing the page
+
+            // Collect form data
+            const name = document.getElementById('taskName').value;
+            const details = document.getElementById('taskDetails').value;
+            const points = parseInt(document.getElementById('taskPoints').value);
+
+            // Send task to backend
+            try {
+                const response = await fetch('http://localhost:3000/tasks', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}` // Add token for authentication
+                    },
+                    body: JSON.stringify({
+                        name,
+                        details,
+                        points
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    messageDiv.textContent = 'Task created successfully for all users!';
+                    messageDiv.classList.add('success');
+                    messageDiv.classList.remove('error');
+                    taskForm.reset(); // Reset the form
+                } else {
+                    throw new Error(result.message || 'Failed to create task.');
+                }
+            } catch (error) {
+                messageDiv.textContent = `Error: ${error.message}`;
+                messageDiv.classList.add('error');
+                messageDiv.classList.remove('success');
+            }
+        });
+    </script>
+</body>
+</html>

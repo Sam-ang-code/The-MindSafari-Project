@@ -1,0 +1,178 @@
+<!-- teacherstudent.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Safari | Students</title>
+
+  <link rel="stylesheet" href="css/Studententrypagecss.css" />
+  <link rel="stylesheet" href="css/teacher_sidebar.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet" />
+
+  <style>
+
+
+    body {
+      font-family: 'Dosis', sans-serif;
+      overflow-y: scroll;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+h1 {
+  position: fixed;
+  top: 30px;         /* distance from top edge */
+  left: 300px;       /* adjust to clear the sidebar (depends on sidebar width) */
+  margin: 0;
+  color: #000;
+  font-weight: 700;
+  font-size: 28px;
+  z-index: 1000;     /* keeps it above other content */
+}
+
+
+    /* Students grid */
+    .students-grid {
+      position: relative;
+      margin-top: 90px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      justify-items: start;
+      align-items: start;
+    }
+
+   .student-card img {
+
+  max-width: 360px;
+  height: 360px;
+  object-fit: contain;  /* keeps SVGs/PNGs proportional inside the box */
+  display: block;
+}
+
+    .student-card img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Make sure main content avoids sidebar overlap */
+    .page-with-sidebar {
+      margin-left: 260px; /* Adjust if your sidebar width differs */
+      padding: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .students-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="teacher-sidebar">
+    <div class="ts-brand">
+      <img class="ts-avatar" src="images/teacherinterface/teacherlogo.svg" alt="MindSafari Teacher" />
+      <p class="ts-title">Mindsafari</p>
+      <p class="ts-sub">For Teachers</p>
+    </div>
+
+    <div class="ts-switch">
+      <button class="ts-switch-btn" id="tsSwitchBtn">
+        <span id="tsClassLabel">Class</span>
+        <span class="ts-caret"></span>
+      </button>
+      <div class="ts-menu" id="tsMenu">
+        <a href="#" id="tsOnlyClass">—</a>
+      </div>
+    </div>
+
+    <nav class="ts-nav" id="tsNav">
+      <a class="ts-item" href="teacherEntryPage.html" data-page="dashboard">
+        <img src="images/teacherinterface/Dashboard.svg" alt="Dashboard"/> <span>Dashboard</span>
+      </a>
+      <a class="ts-item active" href="#" data-page="students">
+        <img src="images/teacherinterface/Students.svg" alt="Students"/> <span>Students</span>
+      </a>
+      <a class="ts-item" href="transcriber.html" data-page="transcriber">
+        <img src="images/teacherinterface/Transcriber.svg" alt="Transcriber"/> <span>Transcriber</span>
+      </a>
+      <a class="ts-item" href="index.html" id="tsLogout">
+        <img src="images/teacherinterface/Logout.svg" alt="Log out"/> <span>Log out</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-with-sidebar">
+    <h1>Students</h1>
+
+<!-- inside .students-grid of teacherstudent.html -->
+<div class="students-grid">
+  <div class="student-card">
+    <a href="teachertalkstudent.html?student=1">
+      <img src="images/teacherinterface/students/student1.svg" alt="Student 1">
+    </a>
+  </div>
+  <div class="student-card">
+    <a href="teachertalkstudent.html?student=2">
+      <img src="images/teacherinterface/students/student2.svg" alt="Student 2">
+    </a>
+  </div>
+  <div class="student-card">
+    <a href="teachertalkstudent.html?student=3">
+      <img src="images/teacherinterface/students/student3.svg" alt="Student 3">
+    </a>
+  </div>
+  <div class="student-card">
+    <a href="teachertalkstudent.html?student=4">
+      <img src="images/teacherinterface/students/student4.svg" alt="Student 4">
+    </a>
+  </div>
+  <div class="student-card">
+    <a href="teachertalkstudent.html?student=5">
+      <img src="images/teacherinterface/students/student5.svg" alt="Student 5">
+    </a>
+  </div>
+</div>
+
+  </main>
+
+  <script>
+    const rawName = (localStorage.getItem("teacherName") || "Teacher").trim();
+    const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "Teacher";
+
+    const classText = `${formattedName}'s class`;
+    document.getElementById("tsClassLabel").textContent = classText;
+    document.getElementById("tsOnlyClass").textContent = classText;
+
+    const btn = document.getElementById("tsSwitchBtn");
+    const menu = document.getElementById("tsMenu");
+    btn.addEventListener("click", () => {
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    });
+    document.addEventListener("click", (e) => {
+      if (!btn.contains(e.target) && !menu.contains(e.target)) menu.style.display = "none";
+    });
+
+    document.querySelectorAll(".ts-item").forEach(a=>{
+      a.addEventListener("click",(e)=>{
+        if (a.getAttribute("href") === "#" && a.id !== "tsLogout") e.preventDefault();
+        document.querySelectorAll(".ts-item").forEach(x=>x.classList.remove("active"));
+        a.classList.add("active");
+      });
+    });
+
+    document.getElementById("tsLogout").addEventListener("click", ()=>{
+      localStorage.removeItem("teacherSessionID");
+      localStorage.removeItem("teacherName");
+      localStorage.removeItem("role");
+    });
+  </script>
+</body>
+</html>

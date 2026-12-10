@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker</title>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap">
+  <link rel="stylesheet" href="css/kid_interface.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="background-grid">
+        <img src="images/kids_interface/neutral/trees_background.svg" class="background-image trees">
+        <img src="images/kids_interface/neutral/bushes_background.svg" class="background-image bushes">
+        <img src="images/kids_interface/neutral/leaves_top_right.svg" class="background-image leaves-top-right">
+        <img src="images/kids_interface/neutral/leaves_top_left.svg" class="background-image leaves-top-left">
+        <img src="images/kids_interface/neutral/rope_top_left.svg" class="background-image ropes-left">
+        <img src="images/kids_interface/neutral/bushes_top_background.svg" class="background-image bushes-top">
+        <img src="images/kids_interface/neutral/rope_top_right.svg" class="background-image ropes-right">
+        <img src="images/kids_interface/neutral/ground_background.svg" class="background-image ground">
+        <img src="images/kids_interface/neutral/leave_bottom_right.svg" class="background-image leaves-bottom-right">
+        <img src="images/kids_interface/neutral/leaves_bottom_left.svg" class="background-image leaves-bottom-left">
+        <img src="images/kids_interface/neutral/small_leaves.svg" alt="Small Leaves" class="background-image small-leaves">
+    </div>
+    
+
+    <!-- Emoji Slider -->
+    <div class="heading-container">
+        <h1>How are you feeling today?</h1>
+    </div>
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" data-mood="neutral">
+                <img src="images/mood/neutral.svg" alt="Neutral">
+                <div class="caption">Neutral</div>
+            </div>
+            <div class="swiper-slide" data-mood="happy">
+                <img src="images/mood/happy.svg" alt="Happy">
+                <div class="caption">Happy</div>
+            </div>
+            <div class="swiper-slide" data-mood="sad">
+                <img src="images/mood/sad.svg" alt="Sad">
+                <div class="caption">Sad</div>
+            </div>
+            <div class="swiper-slide" data-mood="angry">
+                <img src="images/mood/angry.svg" alt="Angry">
+                <div class="caption">Angry</div>
+            </div>
+            <div class="swiper-slide" data-mood="disgust">
+                <img src="images/mood/disgust.svg" alt="Disgust">
+                <div class="caption">Disgust</div>
+            </div>
+            <div class="swiper-slide" data-mood="scared">
+                <img src="images/mood/scared.svg" alt="Scared">
+                <div class="caption">Scared</div>
+            </div>
+        </div>
+        <div class="arrow left" onclick="swiper.slidePrev()">◀</div>
+        <div class="arrow right" onclick="swiper.slideNext()">▶</div>
+    </div>
+
+    <!-- Choose Button -->
+    <button id="ChooseMoodbtn" class="choose-btn">Choose Mood</button>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="kid_interface.js"></script>
+</body>
+</html>
