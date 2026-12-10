@@ -3,7 +3,7 @@
   <img src="public/images/Mind_Safari_Logo_2.png" alt="MindSafari logo" width="160">
 </p>
 
-<h1 align="center">MindSafari (Beta)</h1>
+<h1 align="center">MindSafari</h1>
 
 <p align="center">
   A wellbeing platform for primary school students and their teachers,
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://service-beta-mindsafari-549946783336.australia-southeast1.run.app/"><strong>Live Beta Platform</strong></a>
+  <a href="https://service-beta-mindsafari-549946783336.australia-southeast1.run.app/"><strong>Live Platform</strong></a>
   ·
   <a href="https://mindsafari.com.au/">Official Website</a>
 </p>
@@ -42,12 +42,12 @@ interactive activities, guided reflections, and gamified experiences.
   check-ins, generates transcripts and wellbeing summaries,
   and allows teachers to refine reports with an AI assistant.
 
-## Live Beta
+## Live product
 
-The main beta platform is deployed on Google Cloud Run and
+The main platform is deployed on Google Cloud Run and
 represents the implementation contained in this repository.
 
-[Access MindSafari Beta](https://service-beta-mindsafari-549946783336.australia-southeast1.run.app/)
+[Access MindSafari](https://service-beta-mindsafari-549946783336.australia-southeast1.run.app/)
 
 ## Tech Stack
 
@@ -189,7 +189,7 @@ demonstration rather than a finalised mobile application.
 ## Development History
 
 This repository represents a consolidated public snapshot of
-the MindSafari beta platform.
+the MindSafari platform.
 
 MindSafari was originally developed across multiple private
 repositories, with over 300 commits contributed by past and
